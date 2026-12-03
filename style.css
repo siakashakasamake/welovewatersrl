@@ -696,7 +696,6 @@ p b,.split-txt p b{color:#fff}
 /* =====================================================================
    MOBILE FIRST: schede a scorrimento, barra azioni in basso, hero a misura di pollice
    ===================================================================== */
-.mbar{display:none}
 .sheet-con{display:grid;gap:12px;margin-top:auto;padding-top:28px;font-size:14.5px;color:var(--muted)}
 .sheet-con a,.sheet-con span{display:flex;align-items:center;gap:10px}
 .sheet-con .ico{width:18px;height:18px;color:var(--aqua)}
@@ -706,14 +705,7 @@ p b,.split-txt p b{color:#fff}
   .hero-side{border-left:0;padding-left:0}
 }
 @media (max-width:760px){
-  body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
   .wa-float{display:none}
-  .mbar{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:6px;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:80;padding:6px;border-radius:20px;
-    background:rgba(4,22,58,.78);border:1px solid var(--glass-b);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 16px 40px -14px rgba(0,0,0,.7)}
-  .mbar a{display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;border-radius:15px;font-weight:600;font-size:14.5px;color:#fff}
-  .mbar .ico{width:20px;height:20px}
-  .mbar .mb-wa .ico{color:#3ddc84}
-  .mbar .mb-cta{background:linear-gradient(120deg,#00a6ff,#0050ff 60%,#0016d1)}
   .depth{display:none}
 
   /* hero */
@@ -794,7 +786,6 @@ p b,.split-txt p b{color:#fff}
 }
 @media (max-width:380px){
   .hero .cta-row{grid-template-columns:1fr}
-  .mbar a{font-size:13.5px;gap:5px}
 }
 
 /* =====================================================================
@@ -995,3 +986,16 @@ html.no-intro .intro{display:none}
 .intro.done{transform:none;opacity:0!important;filter:blur(14px);visibility:hidden}
 .intro-in{transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .6s ease,filter .6s ease}
 .intro.done .intro-in{transform:scale(1.18);opacity:0;filter:blur(8px);animation:none}
+
+/* testi legali (privacy e cookie) — su sfondo scuro */
+.legal{color:rgba(255,255,255,.84)}
+.legal h2{font-size:clamp(22px,2.4vw,28px);color:#fff;margin:48px 0 14px;scroll-margin-top:110px}
+.legal h3{font-family:var(--display);font-size:18px;font-weight:600;color:#fff;margin:26px 0 8px}
+.legal p,.legal li{color:rgba(255,255,255,.84);margin-bottom:12px}
+.legal b{color:#fff}
+.legal ul{padding-left:22px;margin-bottom:12px}
+.legal a{color:var(--sky);text-decoration:underline;text-underline-offset:3px}
+.legal-upd{font-size:14px;color:rgba(255,255,255,.6)!important}
+.legal-toc{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px}
+.legal .legal-toc a{font-size:14px;padding:6px 14px;border:1px solid var(--glass-b);border-radius:999px;text-decoration:none;color:#fff;background:var(--glass)}
+.legal .legal-toc a:hover{border-color:var(--sky);color:var(--sky)}
