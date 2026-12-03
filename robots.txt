@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.welovewater.it/sitemap.xml
+Sitemap: https://welovewater.netlify.app/sitemap.xml
