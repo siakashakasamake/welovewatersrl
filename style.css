@@ -947,7 +947,7 @@ html.no-intro .intro{display:none}
   .svc-ico{width:48px;height:48px;border-radius:14px}
   .svc h3{font-size:20px}
   .area-map{max-width:300px}
-  .cookie{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+  .cookie{bottom:calc(12px + env(safe-area-inset-bottom,0px));left:12px;right:12px}
   .cookie>div{display:grid;grid-template-columns:1fr 1fr}
 }
 @media (max-width:380px){.why.c3,.why.c4{grid-template-columns:1fr}}
@@ -999,3 +999,7 @@ html.no-intro .intro{display:none}
 .legal-toc{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px}
 .legal .legal-toc a{font-size:14px;padding:6px 14px;border:1px solid var(--glass-b);border-radius:999px;text-decoration:none;color:#fff;background:var(--glass)}
 .legal .legal-toc a:hover{border-color:var(--sky);color:var(--sky)}
+.cookie[hidden]{display:none}
+.cookie p{color:rgba(255,255,255,.86);margin:0}
+.cookie b{color:#fff}
+.legal code{font-size:.9em;background:var(--glass);padding:1px 6px;border-radius:6px;color:#fff}
