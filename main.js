@@ -279,16 +279,18 @@ var GA_ID='';
     else if(/\.pdf($|\?)/i.test(h))wlwTrack('download_scheda',{scheda:a.dataset.scheda||h.split('/').pop(),link_url:h});
   },true);
   // 3) sezioni viste (almeno metà sezione a schermo, una volta per pagina)
-  function secName(s){
-    var h=s.querySelector('h1,h2');
-    var n=s.id||(h?h.textContent:'')||s.className||s.tagName;
-    return n.replace(/\s+/g,' ').trim().slice(0,90);
+  function txt(el){var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),t=[],n;while((n=w.nextNode()))t.push(n.nodeValue);
+    return t.join(' ').replace(/\s+/g,' ').replace(/\s([,.;:!?])/g,'$1').trim()}
+  function secName(s,i){
+    if(s.getAttribute('data-sec'))return s.getAttribute('data-sec');
+    var h=s.querySelector('h1,h2')||s.querySelector('h3');
+    return ((h?txt(h):'')||'Sezione '+(i+1)).slice(0,90);
   }
   var secs=[].slice.call(document.querySelectorAll('main > section, main > header, main > div'));
   if('IntersectionObserver' in window&&secs.length){
     var seen={},io=new IntersectionObserver(function(es){es.forEach(function(en){
       if(!en.isIntersecting||(en.intersectionRatio<0.5&&en.intersectionRect.height<innerHeight*0.5))return;var s=en.target,i=secs.indexOf(s);if(seen[i])return;seen[i]=1;io.unobserve(s);
-      wlwTrack('view_section',{section_name:secName(s),section_index:i+1});
+      wlwTrack('view_section',{section_name:secName(s,i),section_index:i+1});
     })},{threshold:[0,0.1,0.25,0.5]});
     secs.forEach(function(s){io.observe(s)});
   }

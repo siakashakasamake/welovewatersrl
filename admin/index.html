@@ -165,6 +165,18 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--brand);box-
 .hb div{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:14px}
 .hb i{grid-column:1/-1;height:6px;border-radius:3px;background:#e7ecf5;overflow:hidden}
 .hb i em{display:block;height:100%;background:var(--brand);border-radius:3px}
+.hb b small{font-weight:400;color:var(--mute)}
+.areas{display:grid;gap:4px}
+.area summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:14px;padding:8px 10px;border-radius:10px}
+.area summary::-webkit-details-marker{display:none}
+.area summary:hover{background:#f3f6fb}
+.area summary span::before{content:'▸';display:inline-block;width:16px;color:var(--mute);transition:transform .15s}
+.area[open] summary span::before{transform:rotate(90deg)}
+.area summary b small{font-weight:400;color:var(--mute)}
+.area summary i{grid-column:1/-1;height:8px;border-radius:4px;background:#e7ecf5;overflow:hidden}
+.area summary i em{display:block;height:100%;background:var(--navy);border-radius:4px}
+.sub-hb{padding:8px 10px 12px 26px;gap:8px}
+.sub-hb div{font-size:13.5px}
 
 /* storico */
 .hist{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;background:#fff;padding:14px 16px;border-radius:12px;box-shadow:var(--sh)}
@@ -327,7 +339,14 @@ var demo=(function(){
     return {configurato:true,giorni:giorni,pagine:[['/',.24],['/prodotti-addolcimento.html',.13],['/contatti.html',.09],['/soluzioni-casa.html',.08],['/prodotti-osmosi-inversa.html',.07],['/servizi.html',.05],['/faq.html',.05],['/preventivo.html',.04]].map(function(p){return {pagina:p[0],viste:Math.round(tot*p[1])}}),
       eventi:{click_telefono:Math.round(g*1.4),click_whatsapp:Math.round(g*1.9),click_email:Math.round(g*.4),generate_lead:Math.round(g*.5),download_scheda:Math.round(g*.8)},
       canali:[{canale:'Organic Search',sessioni:Math.round(tot*.18)},{canale:'Direct',sessioni:Math.round(tot*.1)},{canale:'Organic Social',sessioni:Math.round(tot*.04)},{canale:'Referral',sessioni:Math.round(tot*.02)}],
+      sezioni:demoSezioni(tot),
       precedente:{utenti:Math.round(giorni.reduce(function(a,b){return a+b.utenti},0)*.86),sessioni:0,viste:Math.round(tot*.9)}}}
+  function demoSezioni(tot){var out=[];if(!P)return out;
+    [['/',.24,'index.html'],['/prodotti-addolcimento.html',.13,'prodotti-addolcimento.html'],['/contatti.html',.09,'contatti.html'],['/soluzioni-casa.html',.08,'soluzioni-casa.html'],['/servizi.html',.05,'servizi.html'],['/faq.html',.05,'faq.html']].forEach(function(x){
+      var doc=new DOMParser().parseFromString(P.PAGES[x[2]],'text/html'),pv=Math.round(tot*x[1]);
+      [].slice.call(doc.querySelectorAll('main > section, main > header, main > div')).forEach(function(s,i,arr){var h=s.querySelector('h1,h2')||s.querySelector('h3'),n=s.getAttribute('data-sec')||'';if(!n&&h){var tw=doc.createTreeWalker(h,4),t=[],nd;while((nd=tw.nextNode()))t.push(nd.nodeValue);n=t.join(' ').replace(/\s+/g,' ').replace(/\s([,.;:!?])/g,'$1').trim()}n=(n||'Sezione '+(i+1)).slice(0,90);
+        out.push({pagina:x[0],sezione:n,viste:Math.round(pv*Math.max(.08,Math.pow(.8,i)*(0.92+rnd()*.12))),ordine:i})})});
+    return out}
   var storico=[
     {sha:'a'.repeat(40),titolo:'Prodotti "Addolcimento": 8 modelli',pannello:true,data:h(26),autore:'Pannello Love Water'},
     {sha:'b'.repeat(40),titolo:'Pagina "Domande frequenti": testi',pannello:true,data:h(75),autore:'Pannello Love Water'},
@@ -720,15 +739,43 @@ function vStat(){
     v.innerHTML='<div class="chips" style="margin-bottom:16px">'+[[7,'Ultimi 7 giorni'],[28,'Ultimi 28 giorni'],[90,'Ultimi 3 mesi']].map(function(x){return '<button class="chip'+(sg===x[0]?' on':'')+'" data-g="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>'+
       '<div class="grid g4"><div class="card kpi"><small>Visitatori</small><b>'+num(u)+'</b>'+delta(u,s.precedente&&s.precedente.utenti)+'</div><div class="card kpi"><small>Pagine viste</small><b>'+num(vw)+'</b>'+delta(vw,s.precedente&&s.precedente.viste)+'</div><div class="card kpi"><small>Contatti dal sito</small><b>'+num(cont)+'</b><em>chiamate, WhatsApp ed email</em></div><div class="card kpi"><small>Moduli inviati</small><b>'+num(e.generate_lead||0)+'</b><em>contatti, preventivi, assistenza</em></div></div>'+
       '<div class="card" style="margin-top:16px"><h2>Visitatori al giorno</h2><div id="chart"></div></div>'+
+      '<div class="grid g2" style="margin-top:16px"><div class="card"><h2>Pagine viste per area del sito</h2><p class="sub">Tocca un’area per vedere le singole pagine.</p><div class="areas" id="areas" style="margin-top:12px"></div></div>'+
+      '<div class="card"><div class="row" style="align-items:flex-start"><div><h2>Sezioni viste dentro la pagina</h2><p class="sub">Quanti visitatori di quella pagina sono arrivati a vedere ogni sezione.</p></div></div><div id="secBox" style="margin-top:12px"></div></div></div>'+
       '<div class="grid g2" style="margin-top:16px"><div class="card"><h2>Pagine più viste</h2><div class="hb" id="hbP" style="margin-top:12px"></div></div>'+
       '<div class="card"><h2>Come ti contattano</h2><div class="hb" id="hbE" style="margin-top:12px"></div><h2 style="margin-top:22px">Da dove arrivano</h2><div class="hb" id="hbC" style="margin-top:12px"></div></div></div>'+
       '<p class="muted" style="font-size:13px;margin-top:14px">I numeri contano solo i visitatori che hanno accettato i cookie statistici, quindi sono una parte del totale reale. <a href="https://analytics.google.com/" target="_blank" rel="noopener">Apri Google Analytics</a> per il dettaglio completo.</p>';
     $$('[data-g]',v).forEach(function(b){b.onclick=function(){sg=+b.dataset.g;vStat()}});
     chart($('#chart'),s.giorni);
-    hbars($('#hbP'),s.pagine.map(function(p){return [NOMI_P[p.pagina]||p.pagina,p.viste]}));
+    var pg=s.pagine.filter(function(p){return p.pagina.indexOf('/admin')!==0});
+    hbars($('#hbP'),pg.slice(0,10).map(function(p){return [NOMI_P[p.pagina]||p.pagina,p.viste]}));
+    areas($('#areas'),pg);
+    sections($('#secBox'),s,pg);
     hbars($('#hbE'),[['Chiamate',e.click_telefono||0],['WhatsApp',e.click_whatsapp||0],['Email',e.click_email||0],['Moduli inviati',e.generate_lead||0],['Schede PDF scaricate',e.download_scheda||0]]);
     hbars($('#hbC'),s.canali.map(function(c){return [CANALI[c.canale]||c.canale,c.sessioni]}));
   }).catch(errView);
+}
+var AREE=[['Home',/^\/(index\.html)?$/],['Chi siamo',/^\/chi-siamo/],['Servizi',/^\/servizi/],['Soluzioni',/^\/soluzioni-/],['Prodotti e tecnologie',/^\/prodotti/],['Installazione e manutenzione',/^\/assistenza/],['Domande frequenti',/^\/faq/],['Contatti e preventivi',/^\/(contatti|preventivo)/],['Altre pagine',/./]];
+function areas(el,pg){
+  var tot=pg.reduce(function(a,b){return a+b.viste},0)||1,g=AREE.map(function(x){return {nome:x[0],re:x[1],viste:0,pagine:[]}});
+  pg.forEach(function(p){var path=p.pagina.split('?')[0];for(var i=0;i<g.length;i++)if(g[i].re.test(path)){g[i].viste+=p.viste;g[i].pagine.push(p);break}});
+  g=g.filter(function(x){return x.viste}).sort(function(a,b){return b.viste-a.viste});
+  var mx=g.length?g[0].viste:1;
+  el.innerHTML=g.length?g.map(function(x,i){var pc=Math.round(x.viste/tot*100);
+    return '<details class="area"><summary><span>'+esc(x.nome)+'</span><b>'+num(x.viste)+'<small> · '+pc+'%</small></b><i><em style="width:'+(x.viste/mx*100)+'%"></em></i></summary>'+
+      (x.pagine.length>1||x.nome==='Altre pagine'?'<div class="hb sub-hb">'+x.pagine.map(function(p){return '<div><span>'+esc(NOMI_P[p.pagina]||p.pagina)+'</span><b>'+num(p.viste)+'</b><i><em style="width:'+(p.viste/x.viste*100)+'%"></em></i></div>'}).join('')+'</div>':'<p class="muted" style="font-size:13px;padding:6px 0 0">Una sola pagina in quest’area.</p>')+'</details>'}).join(''):'<p class="muted">Nessun dato nel periodo.</p>';
+}
+var secPage=null;
+function sections(el,s,pg){
+  if(!s.sezioni){el.innerHTML='<div class="note warn">'+ico('info')+'<div><b>Manca un’impostazione in Google Analytics.</b> Il sito registra già le sezioni viste, ma per leggerle qui serve crearle una volta: <i>Amministrazione → Definizioni personalizzate → Crea dimensione personalizzata</i>, nome <b>Sezione</b>, ambito <b>Evento</b>, parametro <b>section_name</b>. I dati compaiono dal giorno dopo.</div></div>';return}
+  var by={};s.sezioni.forEach(function(x){(by[x.pagina]=by[x.pagina]||[]).push(x)});
+  var pages=Object.keys(by).sort(function(a,b){var va=(pg.find(function(p){return p.pagina===a})||{}).viste||0,vb=(pg.find(function(p){return p.pagina===b})||{}).viste||0;return vb-va});
+  if(!pages.length){el.innerHTML='<p class="muted">Ancora nessun dato sulle sezioni nel periodo.</p>';return}
+  if(pages.indexOf(secPage)<0)secPage=pages[0];
+  el.innerHTML='<select id="secSel" style="margin-bottom:14px">'+pages.map(function(p){return '<option value="'+esc(p)+'"'+(p===secPage?' selected':'')+'>'+esc(NOMI_P[p]||p)+'</option>'}).join('')+'</select><div class="hb" id="secList"></div>';
+  function draw(){var rows=by[secPage].slice().sort(function(a,b){return (a.ordine||0)-(b.ordine||0)||b.viste-a.viste});
+    var pv=(pg.find(function(p){return p.pagina===secPage})||{}).viste||Math.max.apply(null,rows.map(function(r){return r.viste}));
+    $('#secList').innerHTML=rows.map(function(r){var pc=Math.min(100,Math.round(r.viste/pv*100));return '<div><span>'+esc(r.sezione)+'</span><b>'+pc+'%<small class="muted" style="font-weight:400"> · '+num(r.viste)+'</small></b><i><em style="width:'+pc+'%"></em></i></div>'}).join('')}
+  $('#secSel').onchange=function(){secPage=this.value;draw()};draw();
 }
 function hbars(el,rows){var mx=Math.max.apply(null,rows.map(function(r){return r[1]}).concat([1]));el.innerHTML=rows.length?rows.map(function(r){return '<div><span>'+esc(r[0])+'</span><b>'+num(r[1])+'</b><i><em style="width:'+(r[1]/mx*100)+'%"></em></i></div>'}).join(''):'<p class="muted">Nessun dato nel periodo.</p>'}
 function chart(el,g){

@@ -42,6 +42,8 @@ Indirizzo: **https://welovewater.netlify.app/admin/**. Lo usa una sola persona: 
 
 Per le statistiche, crea l'account di servizio in Google Cloud. Poi abilita la *Google Analytics Data API*. Infine aggiungi l'email dell'account in Google Analytics → Gestione accessi alla proprietà, con ruolo *Visualizzatore*.
 
+Per le **sezioni viste dentro le pagine** crea una volta la dimensione personalizzata. Vai in Google Analytics → Amministrazione → *Definizioni personalizzate* → *Crea dimensione personalizzata*. Nome `Sezione`, ambito *Evento*, parametro `section_name`. I dati compaiono dal giorno dopo.
+
 4. **Ripubblicare il sito** (Deploys → Trigger deploy) dopo aver inserito le variabili.
 
 ## Limiti
