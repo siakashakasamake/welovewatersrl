@@ -7,12 +7,15 @@ Indirizzo: **https://welovewater.netlify.app/admin/**. Lo usa una sola persona: 
 | Sezione | Cosa permette |
 |---|---|
 | Riepilogo | Richieste nuove, visitatori, contatti e moduli degli ultimi 7 giorni |
-| Richieste | Messaggi arrivati da Contatti, Preventivo e Assistenza: stato (nuova / in lavorazione / chiusa), note interne, chiama, WhatsApp, rispondi, elimina |
+| Richieste | Messaggi arrivati da Contatti, Preventivo e Assistenza: stato (nuova / in lavorazione / chiusa), note interne, chiama, WhatsApp, rispondi, elimina. Per ogni richiesta: da dove arriva (Google, Facebook, accesso diretto, campagna…), prima pagina vista e pagina del modulo. Risposte pronte da inviare su WhatsApp o per email. Crea cliente dalla richiesta. Esporta in Excel |
+| Clienti e manutenzioni | Schede clienti con impianti installati, intervalli di manutenzione e interventi fatti. Scadenzario delle manutenzioni dei prossimi 60 giorni con promemoria WhatsApp già scritto e pulsante «Fatta» che calcola la prossima data. Esporta in Excel |
 | Testi e foto | Si apre una pagina del sito, si clicca sul testo e si scrive. Si clicca su una foto per sostituirla. Si aggiungono o tolgono domande FAQ e voci degli elenchi. Titolo e descrizione per Google |
 | Prodotti | Modelli delle 8 pagine prodotto: nome, tipo, descrizione, caratteristiche, foto, scheda PDF (l'anteprima del PDF si crea da sola), ordine |
 | Statistiche | Visitatori, pagine più viste, chiamate, WhatsApp, email, moduli, da dove arrivano (Google Analytics) |
-| Impostazioni | Telefono, cellulare/WhatsApp, email, sede, orari, ragione sociale, P. IVA, ID Google Analytics: aggiornati in tutte le pagine |
+| Impostazioni | Telefono, cellulare/WhatsApp, email, sede, orari, ragione sociale, P. IVA, ID Google Analytics: aggiornati in tutte le pagine. Testi delle risposte pronte |
 | Storico modifiche | Ogni salvataggio, con il pulsante per annullarlo |
+
+Il pannello si può installare sul telefono come un'app: su iPhone da Safari → Condividi → «Aggiungi alla schermata Home»; su Android da Chrome → menu → «Installa app» (oppure dal pulsante «Installa sul telefono» nel menu Altro).
 
 ## Come funziona
 

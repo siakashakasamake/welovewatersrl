@@ -6,6 +6,13 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Pannello di gestione — Love Water</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 117'%3E%3Cpath fill='%23007CFF' d='M48 116.5C21.5 116.5 0 94.9 0 68.3c0-13.5 5.4-26 15.3-35.3L48 0l18.6 18.7a3 3 0 0 1-4.3 4.3L48 8.6 19.5 37.4C10.8 45.6 6.1 56.5 6.1 68.3c0 23.2 18.8 42.1 41.9 42.1s41.9-18.9 41.9-42.1c0-13.5-6.1-19.8-6.3-20-2.7-2.9-6.4-4.5-10.6-4.7-4.7-.1-9.3 1.6-12.7 4.8-.5.5-.9 1-1.4 1.7L56.4 53l-2.4-3.2c-.5-.7-1-1.3-1.5-1.8-6.4-6.4-16.8-6.4-23.2 0-6.5 6.5-7.4 19.5-2 28.4.1.2 5.2 9.1 17.1 16.7a3 3 0 0 1-3.3 5.1C27.9 89.8 22.3 79.9 22.1 79.5 15.2 68.5 16.5 52.4 25 43.9c8.7-8.7 22.6-8.8 31.5-.4 4.5-4.1 10.6-6.4 16.8-6.1 5.8.2 11.1 2.6 14.7 6.6.2.2 8 8 8 24.3 0 26.6-21.5 48.2-48 48.2'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#06123a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Love Water">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <style>
 :root{
@@ -190,6 +197,19 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--brand);box-
 @keyframes rot{to{transform:rotate(360deg)}}
 .loading{display:grid;place-items:center;padding:60px}
 .mob-nav{display:none}
+.b-scaduta{background:var(--bad-bg);color:var(--bad)}
+.req .av.late{background:var(--bad-bg);color:var(--bad)}
+.req.scad{grid-template-columns:auto 1fr auto auto;cursor:pointer}
+.scad-act{display:flex;gap:6px}
+.imp{border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:10px;background:#fbfcfe}
+.tl{display:grid;gap:8px;border-left:2px solid var(--line);padding-left:14px}
+.tl div{display:grid;grid-template-columns:90px 1fr;gap:10px;font-size:14px}
+.steps{display:grid;gap:10px;padding-left:20px;font-size:15px}
+.prov{display:flex;gap:6px;flex-wrap:wrap}
+.prov span{background:#eef2f8;border-radius:999px;padding:4px 10px;font-size:13px;color:#33405f}
+.prov span b{font-weight:700}
+.fonti{display:flex;gap:8px;flex-wrap:wrap;font-size:13.5px;color:var(--mute);margin:-4px 0 14px}
+.fonti b{color:var(--ink)}
 
 @media (max-width:1000px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr 1fr}}
 @media (max-width:820px){
@@ -216,6 +236,9 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--brand);box-
   .mcard .th{width:48px;height:48px}
   .mcard .acts{grid-column:1/-1;justify-content:flex-end}
   .drawer>div{padding:16px}
+  .req.scad{grid-template-columns:auto 1fr auto}
+  .scad-act{grid-column:1/-1;justify-content:flex-end}
+  .tl div{grid-template-columns:1fr;gap:0}
 }
 </style>
 </head>
@@ -228,6 +251,11 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--brand);box-
   <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></symbol>
   <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
   <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
   <symbol id="i-hist" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></symbol>
   <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></symbol>
   <symbol id="i-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
@@ -267,6 +295,7 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--brand);box-
     <div class="logo"><svg><use href="#logo"/></svg><div>Love Water<small>Pannello</small></div></div>
     <button class="nav-i" data-v="home"><svg class="ico"><use href="#i-home"/></svg>Riepilogo</button>
     <button class="nav-i" data-v="richieste"><svg class="ico"><use href="#i-inbox"/></svg>Richieste<span class="n" data-nuove hidden></span></button>
+    <button class="nav-i" data-v="clienti"><svg class="ico"><use href="#i-users"/></svg>Clienti e manutenzioni<span class="n" data-scad hidden></span></button>
     <button class="nav-i" data-v="pagine"><svg class="ico"><use href="#i-page"/></svg>Testi e foto</button>
     <button class="nav-i" data-v="prodotti"><svg class="ico"><use href="#i-box"/></svg>Prodotti</button>
     <button class="nav-i" data-v="statistiche"><svg class="ico"><use href="#i-chart"/></svg>Statistiche</button>
@@ -285,8 +314,8 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--brand);box-
   <nav class="mob-nav">
     <button data-v="home"><svg class="ico"><use href="#i-home"/></svg>Riepilogo</button>
     <button data-v="richieste"><svg class="ico"><use href="#i-inbox"/></svg>Richieste<span class="n" data-nuove hidden></span></button>
+    <button data-v="clienti"><svg class="ico"><use href="#i-users"/></svg>Clienti<span class="n" data-scad hidden></span></button>
     <button data-v="pagine"><svg class="ico"><use href="#i-page"/></svg>Testi</button>
-    <button data-v="prodotti"><svg class="ico"><use href="#i-box"/></svg>Prodotti</button>
     <button data-v="altro"><svg class="ico"><use href="#i-more"/></svg>Altro</button>
   </nav>
 </div>
@@ -332,6 +361,15 @@ var demo=(function(){
     {id:'a5',modulo:'Contatti',data:h(120),nome:'Luca Moretti',email:'luca.moretti@example.com',telefono:'',campi:{nome:'Luca Moretti',email:'luca.moretti@example.com',messaggio:'Che manutenzione serve per un addolcitore C-Soft?'}},
     {id:'a6',modulo:'Preventivo',data:h(200),nome:'Condominio Via Verdi 12',email:'amministrazione@example.com',telefono:'0523 111111',campi:{nome:'Studio Amministrazioni',email:'amministrazione@example.com',ambito:'Settore civile',soluzione:'Legionella',messaggio:'Valutazione rischio Legionella per condominio di 18 unità.'}}
   ];
+  var fonti=[['Google','/prodotti-addolcimento.html','/preventivo.html',''],['Accesso diretto','/','/contatti.html',''],['Google','/prodotti-osmosi-inversa.html','/assistenza.html',''],['Facebook','/soluzioni-agricoltura-zootecnia.html','/preventivo.html','primavera'],['Google','/faq.html','/contatti.html',''],['qr-volantino','/','/preventivo.html','volantino-condomini']];
+  rich.forEach(function(r,i){var f=fonti[i];r.provenienza={fonte:f[0],ingresso:f[1],pagina:f[2],campagna:f[3]}});
+  var dd=function(n){var x=new Date(Date.now()+n*864e5);return x.toISOString().slice(0,10)};
+  var clienti=[
+    {id:'c-rossi01',nome:'Famiglia Rossi',telefono:'333 4445566',email:'rossi@example.com',indirizzo:'Via Emilia 12',comune:'Podenzano',note:'Villetta, locale tecnico in garage.',impianti:[{id:'i1',tipo:'Addolcitore',modello:'C-Soft 16',installato:dd(-357),intervallo:12,prossima:dd(-4),note:''}],interventi:[{data:dd(-357),testo:'Installazione addolcitore',impianto:'i1'}]},
+    {id:'c-bar0002',nome:'Bar Centrale',telefono:'0523 222333',email:'barcentrale@example.com',indirizzo:'Piazza Cavalli 3',comune:'Piacenza',note:'',impianti:[{id:'i2',tipo:'Refrigeratore / gasatore',modello:'',installato:dd(-170),intervallo:6,prossima:dd(9),note:''},{id:'i3',tipo:'Osmosi inversa',modello:'Osmotronic LCD-01',installato:dd(-170),intervallo:12,prossima:dd(195),note:''}],interventi:[{data:dd(-170),testo:'Installazione refrigeratore e osmosi',impianto:''}]},
+    {id:'c-ferr003',nome:'Giulia Ferrari',telefono:'333 1234567',email:'giulia.ferrari@example.com',indirizzo:'',comune:'Rivergaro',note:'',impianti:[{id:'i4',tipo:'Microfiltrazione',modello:'GluGlu',installato:dd(-160),intervallo:6,prossima:dd(23),note:''}],interventi:[]},
+    {id:'c-agri004',nome:'Azienda Agricola Bassi',telefono:'340 7778899',email:'',indirizzo:'Strada Valnure 40',comune:'Vigolzone',note:'Pozzo, 120 capi.',impianti:[{id:'i5',tipo:'Potabilizzazione / deferrizzazione',modello:'DFE 36-750P',installato:dd(-310),intervallo:12,prossima:dd(52),note:''}],interventi:[]}];
+  var modelli=[{id:'ricevuta',titolo:'Richiesta ricevuta',testo:'Buongiorno {nome}, grazie per aver contattato Love Water. Abbiamo ricevuto la sua richiesta e la ricontattiamo entro oggi per capire insieme la soluzione più adatta.'},{id:'foto',titolo:'Servono informazioni per il preventivo',testo:'Buongiorno {nome}, per prepararle un preventivo preciso ci servirebbero: una foto del punto in cui andrebbe installato l’impianto, il numero di persone in casa e, se ce l’ha, un’analisi recente dell’acqua. Può mandarci tutto anche qui su WhatsApp. Grazie!'},{id:'sopralluogo',titolo:'Proposta di sopralluogo',testo:'Buongiorno {nome}, per valutare bene la situazione le proponiamo un sopralluogo gratuito. Ci dica quale giorno e orario le sono più comodi.'},{id:'manutenzione',titolo:'Promemoria manutenzione',testo:'Buongiorno {nome}, le ricordiamo che è il momento della manutenzione del suo {impianto}. Una manutenzione regolare mantiene l’acqua sicura e l’impianto efficiente. Quando le farebbe comodo un nostro intervento?'},{id:'grazie',titolo:'Grazie dopo l’intervento',testo:'Buongiorno {nome}, grazie per averci scelto. Se ha bisogno di qualsiasi cosa siamo a disposizione. Se si è trovato bene, ci farebbe piacere una sua recensione su Google.'}];
   stati.a3={stato:'in lavorazione',nota:'Chiamato, passiamo giovedì mattina.'};stati.a5={stato:'chiusa',nota:'Risposto via email.'};stati.a6={stato:'chiusa',nota:''};
   var seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
   function stats(g){var giorni=[],d=new Date();for(var i=g-1;i>=0;i--){var x=new Date(d-i*864e5),w=x.getDay(),base=w===0||w===6?18:42;var u=Math.round(base+rnd()*25+(g-i)*.3);giorni.push({data:x.toISOString().slice(0,10).replace(/-/g,''),utenti:u,sessioni:Math.round(u*1.25),viste:Math.round(u*3.1)})}
@@ -370,6 +408,11 @@ var demo=(function(){
     if(route==='richieste'&&m==='GET')return wait(rich.map(function(r){var s=stati[r.id]||{};return Object.assign({},r,{stato:s.stato||'nuova',nota:s.nota||''})}));
     if(route==='richieste'&&m==='POST'){stati[b.id]={stato:b.stato,nota:b.nota};return wait({ok:true})}
     if(route==='richieste'&&m==='DELETE'){var id=q.replace('id=','');rich=rich.filter(function(r){return r.id!==id});return wait({ok:true})}
+    if(route==='clienti'&&m==='GET')return wait(clienti);
+    if(route==='clienti'&&m==='POST'){var c=b.cliente;if(!c.id){c.id='c-'+Math.random().toString(36).slice(2,9);c.creato=new Date().toISOString()}var k=clienti.findIndex(function(x){return x.id===c.id});if(k>=0)clienti[k]=c;else clienti.push(c);return wait({ok:true,cliente:c})}
+    if(route==='clienti'&&m==='DELETE'){var cid=q.replace('id=','');clienti=clienti.filter(function(x){return x.id!==cid});return wait({ok:true})}
+    if(route==='modelli'&&m==='GET')return wait(modelli);
+    if(route==='modelli'){modelli=b.modelli;return wait({ok:true,modelli:modelli})}
     if(route==='statistiche')return wait(stats(+(q.split('=')[1])||28));
     if(route==='storico')return wait(storico);
     if(route==='annulla')return wait({ok:true});
@@ -408,16 +451,16 @@ function saved(msg){toast(msg||'Salvato. Il sito si aggiorna in circa un minuto.
 // ====================================================================
 // navigazione
 // ====================================================================
-var TITLES={home:'Riepilogo',richieste:'Richieste',pagine:'Testi e foto',prodotti:'Prodotti',statistiche:'Statistiche',impostazioni:'Impostazioni',storico:'Storico modifiche',altro:'Altro'};
+var TITLES={home:'Riepilogo',richieste:'Richieste',clienti:'Clienti e manutenzioni',pagine:'Testi e foto',prodotti:'Prodotti',statistiche:'Statistiche',impostazioni:'Impostazioni',storico:'Storico modifiche',altro:'Altro'};
 var current=null,dirty=null;
 function go(v){
   if(dirty&&dirty()&&!window.confirm('Hai modifiche non salvate. Vuoi uscire senza salvarle?'))return;
   dirty=null;current=v;
-  $$('[data-v]').forEach(function(b){b.classList.toggle('on',b.dataset.v===v||(v==='statistiche'||v==='impostazioni'||v==='storico')&&b.dataset.v==='altro'&&b.closest('.mob-nav'))});
+  $$('[data-v]').forEach(function(b){b.classList.toggle('on',b.dataset.v===v||(v==='statistiche'||v==='impostazioni'||v==='storico'||v==='prodotti')&&b.dataset.v==='altro'&&b.closest('.mob-nav'))});
   $('#title').textContent=TITLES[v];
   try{history.replaceState(null,'','#'+v)}catch(e){}
   window.scrollTo(0,0);
-  ({home:vHome,richieste:vRichieste,pagine:vPagine,prodotti:vProdotti,statistiche:vStat,impostazioni:vImp,storico:vStorico,altro:vAltro})[v]();
+  ({home:vHome,richieste:vRichieste,clienti:vClienti,pagine:vPagine,prodotti:vProdotti,statistiche:vStat,impostazioni:vImp,storico:vStorico,altro:vAltro})[v]();
 }
 $$('[data-v]').forEach(function(b){b.addEventListener('click',function(){go(b.dataset.v)})});
 window.addEventListener('beforeunload',function(e){if(dirty&&dirty()){e.preventDefault();e.returnValue=''}});
@@ -447,11 +490,15 @@ function openReq(id){
   d.innerHTML='<div><div class="row"><div><small class="muted">'+esc(r.modulo)+' · '+esc(fmtDate(r.data,true))+'</small><h2 style="font-family:var(--display);font-size:24px">'+esc(r.nome||r.email)+'</h2></div><div class="sp"></div><button class="ib" data-close aria-label="Chiudi">'+ico('x')+'</button></div>'+
     '<div class="row">'+(tel?'<a class="btn" href="tel:'+esc(tel)+'">'+ico('phone')+'Chiama</a><a class="btn o" href="https://wa.me/'+esc(wa)+'" target="_blank" rel="noopener">'+ico('wa')+'WhatsApp</a>':'')+(r.email?'<a class="btn o" href="mailto:'+esc(r.email)+'?subject='+encodeURIComponent('Love Water: la tua richiesta')+'">'+ico('mail')+'Rispondi</a>':'')+'</div>'+
     '<div class="card"><dl class="kv">'+rows+'</dl></div>'+
+    (r.provenienza&&(r.provenienza.fonte||r.provenienza.ingresso)?'<div class="card grid" style="gap:8px"><h3>Da dove arriva</h3><div class="prov">'+(r.provenienza.fonte?'<span>Arrivato da <b>'+esc(r.provenienza.fonte)+'</b></span>':'')+(r.provenienza.campagna?'<span>Campagna <b>'+esc(r.provenienza.campagna)+'</b></span>':'')+(r.provenienza.ingresso?'<span>Prima pagina vista <b>'+esc(NOMI_P[r.provenienza.ingresso]||r.provenienza.ingresso)+'</b></span>':'')+(r.provenienza.pagina?'<span>Modulo inviato da <b>'+esc(NOMI_P[r.provenienza.pagina]||r.provenienza.pagina)+'</b></span>':'')+'</div></div>':'')+
+    '<div class="card grid" style="gap:10px" id="rispR"></div>'+
     '<div class="card grid" style="gap:12px"><h3>Stato della richiesta</h3><div class="seg" id="seg">'+['nuova','in lavorazione','chiusa'].map(function(s){return '<button data-s="'+s+'" class="'+(r.stato===s?'on':'')+'">'+(s==='nuova'?'Nuova':s==='chiusa'?'Chiusa':'In lavorazione')+'</button>'}).join('')+'</div>'+
     '<label class="f">Note interne <small>Visibili solo nel pannello</small><textarea id="nota" placeholder="Es. richiamare lunedì, preventivo inviato…">'+esc(r.nota)+'</textarea></label><div class="row"><div class="sp"></div><button class="btn" id="saveReq">Salva</button></div></div>'+
-    '<div class="row"><div class="sp"></div><button class="btn d s" id="delReq">'+ico('trash')+'Elimina richiesta</button></div></div>';
+    '<div class="row"><button class="btn o s" id="toCli">'+ico('users')+'Crea cliente</button><div class="sp"></div><button class="btn d s" id="delReq">'+ico('trash')+'Elimina richiesta</button></div></div>';
   document.body.appendChild(d);
   var stato=r.stato;
+  risposte($('#rispR',d),{nome:r.nome,soluzione:(r.campi.soluzione||r.campi.impianto||'').toLowerCase(),impianto:(r.campi.impianto||r.campi.soluzione||'impianto').toLowerCase(),wa:wa,email:r.email},'ricevuta');
+  $('#toCli',d).onclick=function(){d.remove();clienteDaRichiesta(r)};
   function save(silent){return post('richieste',{id:r.id,stato:stato,nota:$('#nota',d).value}).then(function(){r.stato=stato;r.nota=$('#nota',d).value;badge();if(!silent)toast('Richiesta aggiornata.');if(current==='richieste')renderRich();if(current==='home')vHome()}).catch(function(e){toast(esc(e.message),true)})}
   $('#seg',d).addEventListener('click',function(e){var b=e.target.closest('[data-s]');if(!b)return;stato=b.dataset.s;$$('#seg button',d).forEach(function(x){x.classList.toggle('on',x===b)});save(true)});
   $('#saveReq',d).onclick=function(){save()};
@@ -463,7 +510,12 @@ function openReq(id){
 var rf={stato:'aperte',q:''};
 function vRichieste(){
   var v=$('#view');v.innerHTML=loading();
-  (RICH?Promise.resolve(RICH):loadRich()).then(function(){v.innerHTML='<div class="row" style="margin-bottom:14px"><div class="chips" id="rfil"></div><div class="sp"></div><input type="search" id="rq" placeholder="Cerca per nome, email, comune…" style="flex:1 1 220px;max-width:340px" value="'+esc(rf.q)+'"></div><div class="list" id="rlist"></div>';
+  (RICH?Promise.resolve(RICH):loadRich()).then(function(){var fo={};RICH.forEach(function(r){var f=(r.provenienza&&r.provenienza.fonte)||'';if(f)fo[f]=(fo[f]||0)+1});var fk=Object.keys(fo).sort(function(a,b){return fo[b]-fo[a]});
+    v.innerHTML='<div class="row" style="margin-bottom:14px"><div class="chips" id="rfil"></div><div class="sp"></div><input type="search" id="rq" placeholder="Cerca per nome, email, comune…" style="flex:1 1 220px;max-width:340px" value="'+esc(rf.q)+'"><button class="btn o s" id="rCsv">'+ico('dl')+'Esporta in Excel</button></div>'+
+      (fk.length?'<div class="fonti">Da dove arrivano: '+fk.map(function(k){return '<span><b>'+esc(k)+'</b> '+fo[k]+'</span>'}).join(' · ')+'</div>':'')+'<div class="list" id="rlist"></div>';
+    $('#rCsv').onclick=function(){var keys=[];RICH.forEach(function(r){Object.keys(r.campi).forEach(function(k){if(keys.indexOf(k)<0)keys.push(k)})});
+      var rows=[['Data','Modulo','Stato','Nota interna','Arrivato da','Prima pagina','Pagina del modulo'].concat(keys.map(function(k){return LABELS[k]||k}))];
+      RICH.forEach(function(r){var p=r.provenienza||{};rows.push([fmtDate(r.data,true),r.modulo,r.stato,r.nota,p.fonte,p.ingresso,p.pagina].concat(keys.map(function(k){var x=r.campi[k];return x&&x.url?x.url:Array.isArray(x)?x.join(', '):x})))});csv('richieste-love-water',rows)};
     $('#rq').oninput=function(){rf.q=this.value;renderRich()};renderRich()}).catch(errView);
 }
 function renderRich(){
@@ -484,7 +536,8 @@ var STATS={};
 function loadStats(g){return STATS[g]?Promise.resolve(STATS[g]):api('statistiche?giorni='+g).then(function(s){STATS[g]=s;return s})}
 function vHome(){
   var v=$('#view');v.innerHTML=loading();
-  Promise.all([RICH?Promise.resolve(RICH):loadRich().catch(function(){return null}),loadStats(7).catch(function(){return null})]).then(function(x){
+  Promise.all([RICH?Promise.resolve(RICH):loadRich().catch(function(){return null}),loadStats(7).catch(function(){return null}),CLI?Promise.resolve(CLI):loadClienti().catch(function(){CLI=[];return []})]).then(function(x){
+    var sc=scadenze(30);
     var rich=x[0]||[],st=x[1];
     var nuove=rich.filter(function(r){return r.stato==='nuova'}).length,aperte=rich.filter(function(r){return r.stato!=='chiusa'}).length;
     var vis=st&&st.configurato?st.giorni.reduce(function(a,b){return a+b.utenti},0):null;
@@ -495,7 +548,8 @@ function vHome(){
       '<button class="card kpi" style="text-align:left;border:0;cursor:pointer" data-go="richieste"><small>Richieste nuove</small><b>'+nuove+'</b><em>'+aperte+' da gestire in tutto</em></button>'+
       '<button class="card kpi" style="text-align:left;border:0;cursor:pointer" data-go="statistiche"><small>Visitatori · 7 giorni</small><b>'+(vis==null?'—':num(vis))+'</b><em>'+(vis==null?'Statistiche da collegare':'persone diverse sul sito')+'</em></button>'+
       '<button class="card kpi" style="text-align:left;border:0;cursor:pointer" data-go="statistiche"><small>Contatti dal sito · 7 giorni</small><b>'+(vis==null?'—':num(cont))+'</b><em>'+(vis==null?'':'chiamate, WhatsApp ed email')+'</em></button>'+
-      '<button class="card kpi" style="text-align:left;border:0;cursor:pointer" data-go="statistiche"><small>Moduli inviati · 7 giorni</small><b>'+(vis==null?'—':num(ev.generate_lead||0))+'</b><em>'+(vis==null?'':'contatti, preventivi, assistenza')+'</em></button></div>'+
+      '<button class="card kpi" style="text-align:left;border:0;cursor:pointer" data-go="clienti"><small>Manutenzioni · 30 giorni</small><b>'+sc.length+'</b><em>'+(sc.filter(function(s){return s.g<0}).length?sc.filter(function(s){return s.g<0}).length+' già scadute':'da programmare')+'</em></button></div>'+
+      (sc.length?'<div class="sec-t">Manutenzioni da programmare</div><div class="list" id="hs">'+sc.slice(0,5).map(scadRow).join('')+'</div>':'')+
       '<div class="sec-t">Ultime richieste</div><div class="list" id="hl"></div>'+
       '<div class="sec-t">Cosa vuoi fare?</div><div class="grid g3">'+
       '<button class="card" style="text-align:left;border:0;cursor:pointer" data-go="pagine"><h3>'+ico('edit')+' Modificare un testo o una foto</h3><p class="sub">Apri una pagina del sito e clicca sul testo da cambiare.</p></button>'+
@@ -503,6 +557,7 @@ function vHome(){
       '<button class="card" style="text-align:left;border:0;cursor:pointer" data-go="impostazioni"><h3>'+ico('gear')+' Cambiare orari o contatti</h3><p class="sub">Si aggiornano da soli in tutte le pagine.</p></button></div>';
     $('#hl').innerHTML=rich.length?rich.slice(0,5).map(reqRow).join(''):'<div class="empty card">'+ico('inbox')+'<p>Ancora nessuna richiesta dai moduli del sito.</p></div>';
     $$('#hl .req').forEach(function(b){b.onclick=function(){openReq(b.dataset.id)}});
+    if($('#hs'))bindScad($('#hs'));
     $$('[data-go]',v).forEach(function(b){b.onclick=function(){go(b.dataset.go)}});
   });
 }
@@ -724,6 +779,168 @@ function saveProd(){
 }
 
 // ====================================================================
+// DATE, ESPORTAZIONE, RISPOSTE PRONTE
+// ====================================================================
+function oggi(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function addMesi(iso,n){if(!iso||!n)return '';var p=iso.split('-').map(Number),d=new Date(p[0],p[1]-1+n,p[2]);if(d.getDate()!==p[2])d.setDate(0);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function giorniA(iso){if(!iso)return null;var p=iso.split('-').map(Number);return Math.round((new Date(p[0],p[1]-1,p[2])-new Date(new Date().toDateString()))/864e5)}
+function fmtG(iso){if(!iso)return '—';var p=iso.split('-');return p[2]+'/'+p[1]+'/'+p[0]}
+function quando(n){if(n==null)return '';if(n<0)return n===-1?'scaduta ieri':'scaduta da '+(-n)+' giorni';if(n===0)return 'oggi';if(n===1)return 'domani';if(n<60)return 'tra '+n+' giorni';return 'tra '+Math.round(n/30)+' mesi'}
+function waNum(t){var n=String(t||'').replace(/[^\d+]/g,'').replace(/^\+/,'').replace(/^00/,'');if(!n)return '';if(n.indexOf('39')!==0&&n.length<=10)n='39'+n;return n}
+function csv(nome,rows){
+  var s='﻿'+rows.map(function(r){return r.map(function(c){c=String(c==null?'':c).replace(/\r?\n/g,' ');return /[";]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(';')}).join('\r\n');
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/csv;charset=utf-8'}));a.download=nome+'-'+oggi()+'.csv';document.body.appendChild(a);a.click();a.remove();
+}
+
+var MODELLI=null;
+function loadModelli(){return MODELLI?Promise.resolve(MODELLI):api('modelli').then(function(m){MODELLI=m;return m})}
+function compila(t,dati){return t.replace(/\{(\w+)\}/g,function(m,k){return dati[k]!=null&&dati[k]!==''?dati[k]:(k==='impianto'?'impianto':k==='nome'?'':m)}).replace(/ ,/g,',').replace(/\s{2,}/g,' ')}
+// riquadro "rispondi con un messaggio pronto" (richieste e clienti)
+function risposte(box,dati,preferito){
+  loadModelli().then(function(mod){
+    if(!mod.length){box.innerHTML='<p class="muted">Nessuna risposta pronta: le crei in Impostazioni.</p>';return}
+    var sel=preferito&&mod.find(function(m){return m.id===preferito})?preferito:mod[0].id;
+    box.innerHTML='<h3>Rispondi con un messaggio pronto</h3><select data-m>'+mod.map(function(m){return '<option value="'+esc(m.id)+'"'+(m.id===sel?' selected':'')+'>'+esc(m.titolo)+'</option>'}).join('')+'</select><textarea data-t style="min-height:120px"></textarea>'+
+      '<div class="row">'+(dati.wa?'<a class="btn s" data-wa target="_blank" rel="noopener">'+ico('wa')+'Invia su WhatsApp</a>':'')+(dati.email?'<a class="btn o s" data-em>'+ico('mail')+'Invia per email</a>':'')+'<button type="button" class="btn g s" data-cp>'+ico('copy')+'Copia</button></div>'+
+      '<p class="muted" style="font-size:12.5px">Puoi correggere il testo prima di inviarlo. Le risposte si modificano in Impostazioni.</p>';
+    var t=$('[data-t]',box);
+    function fill(){var m=mod.find(function(x){return x.id===$('[data-m]',box).value});t.value=compila(m.testo,dati);links()}
+    function links(){var w=$('[data-wa]',box),e=$('[data-em]',box);if(w)w.href='https://wa.me/'+dati.wa+'?text='+encodeURIComponent(t.value);if(e)e.href='mailto:'+dati.email+'?subject='+encodeURIComponent('Love Water')+'&body='+encodeURIComponent(t.value)}
+    $('[data-m]',box).onchange=fill;t.oninput=links;
+    $('[data-cp]',box).onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(function(){toast('Testo copiato.')}).catch(function(){t.select();document.execCommand('copy');toast('Testo copiato.')})};
+    fill();
+  }).catch(function(e){box.innerHTML='<p class="muted">'+esc(e.message)+'</p>'});
+}
+
+// ====================================================================
+// CLIENTI E MANUTENZIONI
+// ====================================================================
+var CLI=null,cf={tab:'scadenze',q:''};
+var TIPI=['Addolcitore','Osmosi inversa','Microfiltrazione','Filtrazione','Refrigeratore / gasatore','Dosaggio','Potabilizzazione / deferrizzazione','Controllo Legionella','Altro'];
+function loadClienti(){return api('clienti').then(function(c){CLI=c;scadBadge();return c})}
+function scadenze(giorni){var out=[];(CLI||[]).forEach(function(c){(c.impianti||[]).forEach(function(i){if(!i.prossima)return;var g=giorniA(i.prossima);if(giorni==null||g<=giorni)out.push({c:c,i:i,g:g})})});return out.sort(function(a,b){return a.g-b.g})}
+function scadBadge(){var n=scadenze(30).length;$$('[data-scad]').forEach(function(e){e.hidden=!n;e.textContent=n})}
+function nomeImp(i){return [i.tipo,i.modello].filter(Boolean).join(' ')||'impianto'}
+function scadRow(x){var cls=x.g<0?'b-scaduta':x.g<=14?'b-in':'b-nuova';
+  return '<div class="req scad" data-cli="'+esc(x.c.id)+'"><span class="av'+(x.g<0?' late':'')+'">'+ico('cal')+'</span><span class="t"><b>'+esc(x.c.nome)+'</b><span>'+esc(nomeImp(x.i))+(x.c.comune?' · '+esc(x.c.comune):'')+'</span></span>'+
+    '<span class="r"><span class="badge '+cls+'">'+esc(quando(x.g))+'</span>'+esc(fmtG(x.i.prossima))+'</span>'+
+    '<span class="scad-act">'+(x.c.telefono?'<a class="btn o s" target="_blank" rel="noopener" data-prom="'+esc(x.c.id)+'|'+esc(x.i.id)+'">'+ico('wa')+'Promemoria</a>':'')+'<button class="btn s" data-fatta="'+esc(x.c.id)+'|'+esc(x.i.id)+'">'+ico('check')+'Fatta</button></span></div>'}
+function vClienti(){
+  var v=$('#view');v.innerHTML=loading();
+  (CLI?Promise.resolve(CLI):loadClienti()).then(function(){renderClienti()}).catch(errView);
+}
+function renderClienti(){
+  var v=$('#view'),sc=scadenze(60);
+  v.innerHTML='<div class="row" style="margin-bottom:14px"><div class="chips"><button class="chip'+(cf.tab==='scadenze'?' on':'')+'" data-t="scadenze">Manutenzioni in arrivo<b>'+sc.length+'</b></button><button class="chip'+(cf.tab==='tutti'?' on':'')+'" data-t="tutti">Tutti i clienti<b>'+CLI.length+'</b></button></div><div class="sp"></div>'+
+    '<button class="btn o s" id="cliCsv">'+ico('dl')+'Esporta in Excel</button><button class="btn s" id="cliNew">'+ico('plus')+'Nuovo cliente</button></div><div id="cliBody"></div>';
+  $$('[data-t]',v).forEach(function(b){b.onclick=function(){cf.tab=b.dataset.t;renderClienti()}});
+  $('#cliNew').onclick=function(){openCliente(null)};
+  $('#cliCsv').onclick=function(){var r=[['Nome','Telefono','Email','Indirizzo','Comune','Impianto','Modello','Installato','Manutenzione ogni (mesi)','Prossima manutenzione','Note']];
+    CLI.forEach(function(c){var imp=c.impianti&&c.impianti.length?c.impianti:[{}];imp.forEach(function(i){r.push([c.nome,c.telefono,c.email,c.indirizzo,c.comune,i.tipo,i.modello,fmtG(i.installato).replace('—',''),i.intervallo||'',fmtG(i.prossima).replace('—',''),c.note])})});csv('clienti-love-water',r)};
+  var b=$('#cliBody');
+  if(cf.tab==='scadenze'){
+    b.innerHTML=sc.length?'<p class="muted" style="margin-bottom:12px">Manutenzioni scadute e in programma nei prossimi 60 giorni. Con <b>Promemoria</b> mandi al cliente un WhatsApp già scritto; con <b>Fatta</b> registri l’intervento e il pannello calcola la prossima data.</p><div class="list">'+sc.map(scadRow).join('')+'</div>'
+      :'<div class="empty card">'+ico('cal')+'<p>Nessuna manutenzione in programma nei prossimi 60 giorni.<br>Aggiungi i clienti con i loro impianti e l’intervallo di manutenzione: il pannello ti ricorderà le scadenze.</p></div>';
+    bindScad(b);
+  }else{
+    b.innerHTML='<input type="search" id="cq" placeholder="Cerca per nome, telefono, comune, impianto…" value="'+esc(cf.q)+'" style="margin-bottom:12px"><div class="list" id="clist"></div>';
+    $('#cq').oninput=function(){cf.q=this.value;lista()};lista();
+  }
+  function lista(){var q=cf.q.toLowerCase(),l=CLI.filter(function(c){return !q||JSON.stringify(c).toLowerCase().indexOf(q)>=0}).sort(function(a,b){return a.nome.localeCompare(b.nome,'it')});
+    $('#clist').innerHTML=l.length?l.map(function(c){var s=(c.impianti||[]).map(function(i){return i.prossima?giorniA(i.prossima):null}).filter(function(g){return g!=null}).sort(function(a,b){return a-b})[0];
+      return '<button class="req" data-cli="'+esc(c.id)+'"><span class="av">'+esc(c.nome.trim().split(/\s+/).map(function(w){return w[0]}).slice(0,2).join('').toUpperCase())+'</span><span class="t"><b>'+esc(c.nome)+'</b><span>'+esc([c.comune,(c.impianti||[]).map(nomeImp).join(', ')].filter(Boolean).join(' · ')||'Nessun impianto registrato')+'</span></span><span class="r">'+(s!=null?'<span class="badge '+(s<0?'b-scaduta':s<=30?'b-in':'b-chiusa')+'">Manutenzione '+esc(quando(s))+'</span>':'')+'</span></button>'}).join('')
+      :'<div class="empty card">'+ico('users')+'<p>'+(CLI.length?'Nessun cliente trovato.':'Ancora nessun cliente. Puoi crearne uno da zero o da una richiesta, con il pulsante <b>Crea cliente</b>.')+'</p></div>';
+    $$('#clist [data-cli]').forEach(function(x){x.onclick=function(){openCliente(x.dataset.cli)}})}
+}
+function bindScad(root){
+  $$('[data-cli]',root).forEach(function(x){x.onclick=function(e){if(e.target.closest('[data-prom],[data-fatta]'))return;openCliente(x.dataset.cli)}});
+  $$('[data-prom]',root).forEach(function(a){var p=a.dataset.prom.split('|'),c=CLI.find(function(x){return x.id===p[0]}),i=c.impianti.find(function(x){return x.id===p[1]});
+    loadModelli().then(function(mod){var m=mod.find(function(x){return x.id==='manutenzione'})||mod[0];a.href='https://wa.me/'+waNum(c.telefono)+'?text='+encodeURIComponent(compila(m?m.testo:'',{nome:c.nome,impianto:nomeImp(i).toLowerCase()}))}).catch(function(){a.href='https://wa.me/'+waNum(c.telefono)})});
+  $$('[data-fatta]',root).forEach(function(b){b.onclick=function(e){e.stopPropagation();var p=b.dataset.fatta.split('|');manutenzioneFatta(p[0],p[1])}});
+}
+function manutenzioneFatta(cid,iid){
+  var c=JSON.parse(JSON.stringify(CLI.find(function(x){return x.id===cid}))),i=c.impianti.find(function(x){return x.id===iid});
+  var m=document.createElement('div');m.className='modal';
+  m.innerHTML='<form><h2>Manutenzione fatta</h2><p class="muted">'+esc(c.nome)+' · '+esc(nomeImp(i))+'</p><div class="grid g2"><label class="f">Data dell’intervento<input type="date" name="d" value="'+oggi()+'" required></label><label class="f">Prossima manutenzione<input type="date" name="p" value="'+addMesi(oggi(),i.intervallo)+'"><small>'+(i.intervallo?'Calcolata: ogni '+i.intervallo+' mesi':'Nessun intervallo impostato')+'</small></label></div><label class="f">Cosa è stato fatto <small>facoltativo</small><textarea name="t" placeholder="Es. sanificazione resine, cambio filtri, controllo durezza">Manutenzione '+esc(nomeImp(i))+'</textarea></label><div class="row"><div class="sp"></div><button type="button" class="btn o" data-n>Annulla</button><button class="btn">Registra</button></div></form>';
+  document.body.appendChild(m);var f=$('form',m);
+  f.d.onchange=function(){f.p.value=addMesi(f.d.value,i.intervallo)};
+  m.addEventListener('click',function(e){if(e.target===m||e.target.closest('[data-n]'))m.remove()});
+  f.onsubmit=function(e){e.preventDefault();c.interventi=(c.interventi||[]).concat([{data:f.d.value,testo:f.t.value,impianto:i.id}]);i.prossima=f.p.value;
+    saveCliente(c).then(function(){m.remove();toast('Manutenzione registrata'+(i.prossima?': prossima il '+fmtG(i.prossima):'')+'.');if(current==='clienti')renderClienti();if(current==='home')vHome()})};
+}
+function saveCliente(c){return post('clienti',{cliente:c}).then(function(r){var k=CLI.findIndex(function(x){return x.id===r.cliente.id});if(k>=0)CLI[k]=r.cliente;else CLI.push(r.cliente);scadBadge();return r.cliente}).catch(function(e){toast(esc(e.message),true);throw e})}
+function openCliente(id,base){
+  var nuovo=!id,c=nuovo?Object.assign({id:'',nome:'',telefono:'',email:'',indirizzo:'',comune:'',note:'',impianti:[],interventi:[]},base||{}):JSON.parse(JSON.stringify(CLI.find(function(x){return x.id===id})));
+  var d=document.createElement('div');d.className='drawer';document.body.appendChild(d);
+  var changed=false;
+  function close(){if(changed&&!window.confirm('Chiudere senza salvare le modifiche?'))return;d.remove()}
+  function draw(){
+    var wa=waNum(c.telefono);
+    d.innerHTML='<div><div class="row"><h2 style="font-family:var(--display);font-size:24px">'+(nuovo?'Nuovo cliente':esc(c.nome))+'</h2><div class="sp"></div><button class="ib" data-close aria-label="Chiudi">'+ico('x')+'</button></div>'+
+      (nuovo?'':'<div class="row">'+(c.telefono?'<a class="btn" href="tel:'+esc(c.telefono.replace(/[^\d+]/g,''))+'">'+ico('phone')+'Chiama</a><a class="btn o" href="https://wa.me/'+esc(wa)+'" target="_blank" rel="noopener">'+ico('wa')+'WhatsApp</a>':'')+(c.email?'<a class="btn o" href="mailto:'+esc(c.email)+'">'+ico('mail')+'Email</a>':'')+'</div>')+
+      '<form class="card grid" style="gap:12px" id="cf"><h3>Dati del cliente</h3><label class="f">Nome e cognome o azienda *<input type="text" name="nome" required></label><div class="grid g2"><label class="f">Telefono<input type="tel" name="telefono"></label><label class="f">Email<input type="email" name="email"></label></div><div class="grid g2"><label class="f">Indirizzo<input type="text" name="indirizzo"></label><label class="f">Comune<input type="text" name="comune"></label></div><label class="f">Note<textarea name="note" placeholder="Es. citofono, accesso al locale tecnico, analisi acqua…"></textarea></label></form>'+
+      '<div class="card grid" style="gap:12px"><div class="row"><h3>Impianti installati</h3><div class="sp"></div><button class="btn g s" data-addimp>'+ico('plus')+'Aggiungi impianto</button></div><div class="grid" style="gap:12px" id="imps"></div></div>'+
+      '<div class="card grid" style="gap:10px"><div class="row"><h3>Interventi</h3><div class="sp"></div><button class="btn g s" data-addint>'+ico('plus')+'Aggiungi intervento</button></div><div id="ints"></div></div>'+
+      (nuovo?'':'<div class="card grid" style="gap:10px" id="rispC"></div>')+
+      '<div class="row" style="position:sticky;bottom:0;background:var(--bg);padding:10px 0">'+(nuovo?'':'<button class="btn d s" data-delc>'+ico('trash')+'Elimina</button>')+'<div class="sp"></div><button class="btn o" data-close>Chiudi</button><button class="btn" data-savec>Salva cliente</button></div></div>';
+    var f=$('#cf',d);['nome','telefono','email','indirizzo','comune','note'].forEach(function(k){f[k].value=c[k]||''});
+    f.addEventListener('input',function(e){c[e.target.name]=e.target.value;changed=true});
+    drawImp();drawInt();
+    if(!nuovo)risposte($('#rispC',d),{nome:c.nome,impianto:(c.impianti[0]?nomeImp(c.impianti[0]).toLowerCase():'impianto'),wa:waNum(c.telefono),email:c.email},'manutenzione');
+  }
+  function drawImp(){
+    $('#imps',d).innerHTML=c.impianti.length?c.impianti.map(function(i,k){var g=giorniA(i.prossima);
+      return '<div class="imp" data-k="'+k+'"><div class="grid g2"><label class="f">Tipo<select data-f="tipo">'+TIPI.map(function(t){return '<option'+(t===i.tipo?' selected':'')+'>'+t+'</option>'}).join('')+(i.tipo&&TIPI.indexOf(i.tipo)<0?'<option selected>'+esc(i.tipo)+'</option>':'')+'</select></label><label class="f">Modello<input type="text" data-f="modello" value="'+esc(i.modello)+'" placeholder="Es. C-Soft 21"></label></div>'+
+        '<div class="grid g3"><label class="f">Installato il<input type="date" data-f="installato" value="'+esc(i.installato)+'"></label><label class="f">Manutenzione ogni<select data-f="intervallo">'+[[0,'Nessuna'],[3,'3 mesi'],[6,'6 mesi'],[12,'12 mesi'],[18,'18 mesi'],[24,'24 mesi']].map(function(o){return '<option value="'+o[0]+'"'+(+i.intervallo===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></label><label class="f">Prossima manutenzione<input type="date" data-f="prossima" value="'+esc(i.prossima)+'"></label></div>'+
+        '<div class="row">'+(i.prossima?'<span class="badge '+(g<0?'b-scaduta':g<=30?'b-in':'b-chiusa')+'">'+esc(quando(g))+'</span>':'')+'<div class="sp"></div>'+(!nuovo&&i.prossima?'<button class="btn s" data-fattaimp="'+esc(i.id)+'">'+ico('check')+'Manutenzione fatta</button>':'')+'<button class="btn g s" data-rmimp="'+k+'" style="color:var(--bad)">Togli</button></div></div>'}).join('')
+      :'<p class="muted">Nessun impianto. Aggiungilo per ricevere i promemoria di manutenzione.</p>';
+    $$('#imps [data-f]',d).forEach(function(inp){inp.oninput=function(){c.impianti[+inp.closest('[data-k]').dataset.k][inp.dataset.f]=inp.value;changed=true};inp.onchange=function(){var i=c.impianti[+inp.closest('[data-k]').dataset.k];i[inp.dataset.f]=inp.value;changed=true;
+      if(inp.dataset.f==='installato'||inp.dataset.f==='intervallo'){var last=(c.interventi||[]).filter(function(x){return x.impianto===i.id}).map(function(x){return x.data}).sort().pop()||i.installato;var p=addMesi(last,+i.intervallo);if(p){i.prossima=p;drawImp()}}}});
+    $$('[data-rmimp]',d).forEach(function(b){b.onclick=function(){c.impianti.splice(+b.dataset.rmimp,1);changed=true;drawImp()}});
+    $$('[data-fattaimp]',d).forEach(function(b){b.onclick=function(){if(changed){toast('Prima salva il cliente.');return}d.remove();manutenzioneFatta(c.id,b.dataset.fattaimp)}});
+  }
+  function drawInt(){var l=(c.interventi||[]).slice().sort(function(a,b){return b.data<a.data?-1:1});
+    $('#ints',d).innerHTML=l.length?'<div class="tl">'+l.map(function(x){var i=c.impianti.find(function(y){return y.id===x.impianto});return '<div><b>'+esc(fmtG(x.data))+'</b><span>'+esc(x.testo||'Intervento')+(i?' <small class="muted">· '+esc(nomeImp(i))+'</small>':'')+'</span></div>'}).join('')+'</div>':'<p class="muted">Ancora nessun intervento registrato.</p>'}
+  d.addEventListener('click',function(e){
+    if(e.target===d||e.target.closest('[data-close]')){close();return}
+    if(e.target.closest('[data-addimp]')){c.impianti.push({id:Math.random().toString(36).slice(2,10),tipo:'Addolcitore',modello:'',installato:oggi(),intervallo:12,prossima:addMesi(oggi(),12),note:''});changed=true;drawImp()}
+    if(e.target.closest('[data-addint]')){var t=window.prompt('Descrivi l’intervento (es. sopralluogo, installazione, riparazione):');if(t){c.interventi=(c.interventi||[]).concat([{data:oggi(),testo:t,impianto:''}]);changed=true;drawInt()}}
+    if(e.target.closest('[data-savec]')){var f=$('#cf',d);if(!f.reportValidity())return;saveCliente(c).then(function(r){changed=false;c=JSON.parse(JSON.stringify(r));toast('Cliente salvato.');if(nuovo){nuovo=false;d.remove();openCliente(r.id)}else draw();if(current==='clienti')renderClienti();if(current==='home')vHome()})}
+    if(e.target.closest('[data-delc]'))confirmBox('Eliminare '+c.nome+'?','Il cliente, i suoi impianti e lo storico degli interventi verranno cancellati.','Elimina',true).then(function(ok){if(!ok)return;
+      api('clienti?id='+encodeURIComponent(c.id),{method:'DELETE'}).then(function(){CLI=CLI.filter(function(x){return x.id!==c.id});scadBadge();d.remove();toast('Cliente eliminato.');if(current==='clienti')renderClienti()}).catch(function(e){toast(esc(e.message),true)})});
+  });
+  draw();
+}
+// da una richiesta a un cliente
+var TIPO_DA={Addolcimento:'Addolcitore','Osmosi inversa':'Osmosi inversa',Microfiltrazione:'Microfiltrazione',Filtrazione:'Filtrazione',Refrigeratori:'Refrigeratore / gasatore','Refrigeratori e gasatori':'Refrigeratore / gasatore',Dosaggio:'Dosaggio',Potabilizzazione:'Potabilizzazione / deferrizzazione',Legionella:'Controllo Legionella'};
+function clienteDaRichiesta(r){
+  (CLI?Promise.resolve(CLI):loadClienti()).then(function(){
+    var g=CLI.find(function(c){return c.richiesta===r.id||(r.email&&c.email===r.email)||(r.telefono&&c.telefono&&c.telefono.replace(/\D/g,'')===r.telefono.replace(/\D/g,''))});
+    if(g){openCliente(g.id);return}
+    var sol=r.campi.soluzione||r.campi.impianto||r.campi.tema||'';
+    openCliente(null,{nome:r.nome,telefono:r.telefono,email:r.email,comune:r.campi.comune||'',indirizzo:r.campi.indirizzo||'',richiesta:r.id,
+      note:(r.campi.messaggio?'Dalla richiesta del '+fmtDate(r.data)+': '+r.campi.messaggio:''),
+      impianti:TIPO_DA[sol]?[{id:Math.random().toString(36).slice(2,10),tipo:TIPO_DA[sol],modello:'',installato:'',intervallo:12,prossima:'',note:''}]:[]});
+  }).catch(function(e){toast(esc(e.message),true)});
+}
+
+// ====================================================================
+// INSTALLA SUL TELEFONO
+// ====================================================================
+var instEv=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();instEv=e});
+function installa(){
+  if(instEv){instEv.prompt();instEv.userChoice.then(function(){instEv=null});return}
+  var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  var m=document.createElement('div');m.className='modal';
+  m.innerHTML='<div><h2>Installa sul telefono</h2>'+(ios?
+    '<ol class="steps"><li>Apri questa pagina con <b>Safari</b>.</li><li>Tocca il pulsante <b>Condividi</b> (il quadrato con la freccia in su).</li><li>Scorri e tocca <b>Aggiungi alla schermata Home</b>, poi <b>Aggiungi</b>.</li></ol>':
+    '<ol class="steps"><li>Apri questa pagina con <b>Chrome</b>.</li><li>Tocca il menu <b>⋮</b> in alto a destra.</li><li>Tocca <b>Installa app</b> (o <b>Aggiungi a schermata Home</b>).</li></ol>')+
+    '<p class="muted">Troverai l’icona Love Water insieme alle altre app: il pannello si apre a schermo intero e resti collegato per 12 ore.</p><div class="row"><div class="sp"></div><button class="btn" data-n>Ho capito</button></div></div>';
+  document.body.appendChild(m);m.addEventListener('click',function(e){if(e.target===m||e.target.closest('[data-n]'))m.remove()});
+}
+if(!DEMO&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){});
+
+// ====================================================================
 // STATISTICHE
 // ====================================================================
 var CANALI={'Organic Search':'Ricerca su Google','Direct':'Accesso diretto','Organic Social':'Social (Facebook, Instagram…)','Referral':'Link da altri siti','Paid Search':'Annunci a pagamento','Organic Maps':'Google Maps','Unassigned':'Non classificato','Email':'Email','Paid Social':'Social a pagamento','Organic Video':'Video'};
@@ -805,7 +1022,9 @@ function vImp(){
       '<div class="card grid" style="gap:14px"><h2>Orari di apertura</h2>'+day('fer','Lunedì – venerdì',o.feriali)+day('sab','Sabato',o.sabato)+day('dom','Domenica',o.domenica)+'</div>'+
       '<div class="card grid" style="gap:14px"><h2>Dati dell’azienda</h2><div class="grid g2"><label class="f">Ragione sociale<input type="text" name="ragione_sociale" required></label><label class="f">Partita IVA<input type="text" name="piva" required inputmode="numeric"></label></div></div>'+
       '<div class="card grid" style="gap:14px"><h2>Google Analytics</h2><label class="f">ID misurazione <small>Lo trovi in Google Analytics → Amministrazione → Flussi di dati. Inizia con G-. Lascia vuoto per non raccogliere statistiche.</small><input type="text" name="ga_id" placeholder="G-AB12CD34EF" style="max-width:260px;text-transform:uppercase"></label></div>'+
-      '<div class="row"><div class="sp"></div><button class="btn" type="submit" id="impSave" disabled>Salva e aggiorna il sito</button></div></form>';
+      '<div class="row"><div class="sp"></div><button class="btn" type="submit" id="impSave" disabled>Salva e aggiorna il sito</button></div></form>'+
+      '<div class="card grid" style="gap:12px;max-width:820px;margin-top:16px" id="modCard"></div>';
+    modelliEditor($('#modCard'));
     var f=$('#impF');['telefono','cellulare','email','via','civico','cap','comune','provincia','ragione_sociale','piva','ga_id'].forEach(function(k){f[k].value=s[k]||''});
     var ch=false;dirty=function(){return ch};
     f.addEventListener('input',function(){ch=true;$('#impSave').disabled=false});
@@ -819,6 +1038,18 @@ function vImp(){
         var b=$('#impSave');b.disabled=true;b.innerHTML='<span class="spin"></span> Aggiorno le pagine…';
         post('impostazioni',{data:data}).then(function(r){ch=false;saved('Fatto: aggiornate '+r.pagine+' pagine. Il sito si aggiorna in circa un minuto.');b.innerHTML='Salva e aggiorna il sito'}).catch(function(e){toast(esc(e.message),true);b.disabled=false;b.innerHTML='Salva e aggiorna il sito'})})};
   }).catch(errView);
+}
+
+function modelliEditor(box){
+  loadModelli().then(function(mod){var l=JSON.parse(JSON.stringify(mod)),ch=false;
+    function draw(){box.innerHTML='<div class="row"><div><h2>Risposte pronte</h2><p class="sub">Messaggi da mandare con un tocco su WhatsApp o per email. Scrivi <b>{nome}</b> per il nome del cliente e <b>{impianto}</b> per l’impianto. Non cambiano il sito.</p></div></div>'+
+      l.map(function(m,i){return '<div class="imp"><div class="row"><input type="text" data-i="'+i+'" data-f="titolo" value="'+esc(m.titolo)+'" style="flex:1;font-weight:600"><button class="ib" data-rm="'+i+'" title="Elimina" style="color:var(--bad)">'+ico('trash')+'</button></div><textarea data-i="'+i+'" data-f="testo">'+esc(m.testo)+'</textarea></div>'}).join('')+
+      '<div class="row"><button class="btn g s" data-add>'+ico('plus')+'Nuova risposta</button><div class="sp"></div><button class="btn" data-save'+(ch?'':' disabled')+'>Salva risposte</button></div>';
+      $$('[data-f]',box).forEach(function(x){x.oninput=function(){l[+x.dataset.i][x.dataset.f]=x.value;ch=true;$('[data-save]',box).disabled=false}});
+      $$('[data-rm]',box).forEach(function(b){b.onclick=function(){l.splice(+b.dataset.rm,1);ch=true;draw()}});
+      $('[data-add]',box).onclick=function(){l.push({id:'r'+Date.now().toString(36),titolo:'Nuova risposta',testo:'Buongiorno {nome}, '});ch=true;draw();var t=$$('textarea',box).pop();t.focus()};
+      $('[data-save]',box).onclick=function(){post('modelli',{modelli:l}).then(function(r){MODELLI=r.modelli;l=JSON.parse(JSON.stringify(r.modelli));ch=false;draw();toast('Risposte pronte salvate.')}).catch(function(e){toast(esc(e.message),true)})};}
+    draw();}).catch(function(e){box.innerHTML='<p class="muted">'+esc(e.message)+'</p>'});
 }
 
 // ====================================================================
@@ -839,10 +1070,11 @@ function vStorico(){
 // ====================================================================
 function vAltro(){
   var v=$('#view');
-  v.innerHTML='<div class="list">'+[['statistiche','chart','Statistiche','Visite, pagine più viste e contatti'],['impostazioni','gear','Impostazioni','Contatti, sede, orari, dati azienda'],['storico','hist','Storico modifiche','Vedi e annulla i salvataggi']].map(function(x){return '<button class="req" data-go="'+x[0]+'"><span class="av">'+ico(x[1])+'</span><span class="t"><b>'+x[2]+'</b><span>'+x[3]+'</span></span><span></span></button>'}).join('')+
+  v.innerHTML='<div class="list">'+[['prodotti','box','Prodotti','Modelli, caratteristiche, foto e schede PDF'],['statistiche','chart','Statistiche','Visite, pagine più viste e contatti'],['impostazioni','gear','Impostazioni','Contatti, sede, orari, dati azienda'],['storico','hist','Storico modifiche','Vedi e annulla i salvataggi']].map(function(x){return '<button class="req" data-go="'+x[0]+'"><span class="av">'+ico(x[1])+'</span><span class="t"><b>'+x[2]+'</b><span>'+x[3]+'</span></span><span></span></button>'}).join('')+
     '<a class="req" href="../index.html" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span class="av">'+ico('ext')+'</span><span class="t"><b>Apri il sito</b><span>Guarda il sito come lo vedono i clienti</span></span><span></span></a>'+
+    '<button class="req" id="inst"><span class="av">'+ico('mob')+'</span><span class="t"><b>Installa sul telefono</b><span>Apri il pannello come un’app, dalla schermata Home</span></span><span></span></button>'+
     '<button class="req" id="lo2"><span class="av" style="background:var(--bad-bg);color:var(--bad)">'+ico('out')+'</span><span class="t"><b>Esci</b><span>'+esc(ME.email||'')+'</span></span><span></span></button></div>';
-  $$('[data-go]',v).forEach(function(b){b.onclick=function(){go(b.dataset.go)}});$('#lo2').onclick=logout;
+  $$('[data-go]',v).forEach(function(b){b.onclick=function(){go(b.dataset.go)}});$('#lo2').onclick=logout;$('#inst').onclick=installa;
 }
 
 function errView(e){$('#view').innerHTML='<div class="card empty">'+ico('info')+'<p>'+esc(e.message||'Errore di collegamento')+'</p><button class="btn o s" onclick="location.reload()">Riprova</button></div>'}
@@ -853,8 +1085,8 @@ function errView(e){$('#view').innerHTML='<div class="card empty">'+ico('info')+
 var ME={};
 function showLogin(){$('#app').hidden=true;$('#login').hidden=false;setTimeout(function(){$('#loginForm').email.focus()},50)}
 function start(me){ME=me;$('#login').hidden=true;$('#app').hidden=false;$('#who').textContent=me.email;$('#demoBar').hidden=!DEMO;
-  checkDeploy(false);loadRich().catch(function(){});var h=(location.hash||'').slice(1);go(TITLES[h]?h:'home')}
-function logout(){api('logout',{method:'POST',body:'{}'}).catch(function(){}).then(function(){RICH=null;STATS={};showLogin()})}
+  checkDeploy(false);loadRich().catch(function(){});loadClienti().catch(function(){CLI=null});var h=(location.hash||'').slice(1);go(TITLES[h]?h:'home')}
+function logout(){api('logout',{method:'POST',body:'{}'}).catch(function(){}).then(function(){RICH=null;CLI=null;MODELLI=null;STATS={};showLogin()})}
 $('#logout').onclick=logout;
 $('#loginForm').onsubmit=function(e){e.preventDefault();var f=e.target,err=$('#loginErr'),b=$('button',f);err.hidden=true;b.disabled=true;
   post('login',{email:f.email.value,password:f.password.value}).then(function(){return api('me')}).then(start).catch(function(x){err.textContent=x.message;err.hidden=false}).then(function(){b.disabled=false})};

@@ -79,15 +79,42 @@ async function richieste(context) {
   return all.map((s) => {
     const d = { ...(s.data || {}) };
     for (const k of ['ip', 'user_agent', 'referrer', 'bot-field', 'form-name']) delete d[k];
+    const prov = { pagina: d.pagina_invio || '', ingresso: d.pagina_ingresso || '', fonte: d.fonte || '', campagna: d.campagna || '' };
+    for (const k of ['pagina_invio', 'pagina_ingresso', 'fonte', 'campagna']) delete d[k];
     const st = stati[s.id] || {};
     return {
       id: s.id, numero: s.number, modulo: NOMI_MODULI[s.form_name] || s.form_name, data: s.created_at,
       nome: d.nome || s.name || [d.first_name, d.last_name].filter(Boolean).join(' ') || '',
       email: d.email || s.email || '', telefono: d.telefono || d.tel || '',
       campi: d, stato: st.stato || 'nuova', nota: st.nota || '',
+      provenienza: prov,
     };
   });
 }
+
+// ---------- clienti ----------
+const str = (v, n) => String(v ?? '').trim().slice(0, n);
+const data = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(v || '') ? v : '');
+function cleanCliente(c) {
+  return {
+    id: /^[a-z0-9-]{6,40}$/.test(c.id || '') ? c.id : crypto.randomUUID(),
+    nome: str(c.nome, 120), telefono: str(c.telefono, 40), email: str(c.email, 120), indirizzo: str(c.indirizzo, 160), comune: str(c.comune, 80),
+    note: str(c.note, 2000), richiesta: str(c.richiesta, 40),
+    impianti: (Array.isArray(c.impianti) ? c.impianti : []).slice(0, 20).map((x) => ({
+      id: /^[a-z0-9-]{4,40}$/.test(x.id || '') ? x.id : crypto.randomUUID().slice(0, 8),
+      tipo: str(x.tipo, 80), modello: str(x.modello, 120), installato: data(x.installato),
+      intervallo: Math.max(0, Math.min(60, parseInt(x.intervallo, 10) || 0)), prossima: data(x.prossima), note: str(x.note, 500),
+    })),
+    interventi: (Array.isArray(c.interventi) ? c.interventi : []).slice(-200).map((x) => ({ data: data(x.data), testo: str(x.testo, 500), impianto: str(x.impianto, 40) })).filter((x) => x.data),
+  };
+}
+const MODELLI_BASE = [
+  { id: 'ricevuta', titolo: 'Richiesta ricevuta', testo: 'Buongiorno {nome}, grazie per aver contattato Love Water. Abbiamo ricevuto la sua richiesta e la ricontattiamo entro oggi per capire insieme la soluzione più adatta.' },
+  { id: 'foto', titolo: 'Servono informazioni per il preventivo', testo: 'Buongiorno {nome}, per prepararle un preventivo preciso ci servirebbero: una foto del punto in cui andrebbe installato l’impianto, il numero di persone in casa e, se ce l’ha, un’analisi recente dell’acqua. Può mandarci tutto anche qui su WhatsApp. Grazie!' },
+  { id: 'sopralluogo', titolo: 'Proposta di sopralluogo', testo: 'Buongiorno {nome}, per valutare bene la situazione le proponiamo un sopralluogo gratuito. Ci dica quale giorno e orario le sono più comodi.' },
+  { id: 'manutenzione', titolo: 'Promemoria manutenzione', testo: 'Buongiorno {nome}, le ricordiamo che è il momento della manutenzione del suo {impianto}. Una manutenzione regolare mantiene l’acqua sicura e l’impianto efficiente. Quando le farebbe comodo un nostro intervento?' },
+  { id: 'grazie', titolo: 'Grazie dopo l’intervento', testo: 'Buongiorno {nome}, grazie per averci scelto. Se ha bisogno di qualsiasi cosa siamo a disposizione. Se si è trovato bene, ci farebbe piacere una sua recensione su Google.' },
+];
 
 // ---------- router ----------
 export default async (req, context) => {
@@ -221,6 +248,36 @@ export default async (req, context) => {
       delete stati[id];
       await store.setJSON('richieste', stati);
       return json({ ok: true });
+    }
+
+    // --- clienti e manutenzioni ---
+    if (route === 'clienti' && m === 'GET') return json((await getStore('pannello').get('clienti', { type: 'json' })) || []);
+    if (route === 'clienti' && m === 'POST') {
+      const c = cleanCliente((await req.json()).cliente || {});
+      if (!c.nome) return fail('Inserisci almeno il nome del cliente.');
+      const store = getStore('pannello');
+      const list = (await store.get('clienti', { type: 'json' })) || [];
+      const i = list.findIndex((x) => x.id === c.id);
+      if (i >= 0) list[i] = { ...c, creato: list[i].creato }; else list.push({ ...c, creato: new Date().toISOString() });
+      await store.setJSON('clienti', list);
+      return json({ ok: true, cliente: list.find((x) => x.id === c.id) });
+    }
+    if (route === 'clienti' && m === 'DELETE') {
+      const id = url.searchParams.get('id') || '';
+      const store = getStore('pannello');
+      const list = ((await store.get('clienti', { type: 'json' })) || []).filter((x) => x.id !== id);
+      await store.setJSON('clienti', list);
+      return json({ ok: true });
+    }
+
+    // --- risposte già pronte ---
+    if (route === 'modelli' && m === 'GET') return json((await getStore('pannello').get('modelli', { type: 'json' })) || MODELLI_BASE);
+    if (route === 'modelli' && m === 'POST') {
+      const list = ((await req.json()).modelli || []).slice(0, 30).map((x) => ({
+        id: String(x.id || crypto.randomUUID()).slice(0, 40), titolo: String(x.titolo || '').slice(0, 80), testo: String(x.testo || '').slice(0, 2000),
+      })).filter((x) => x.titolo && x.testo);
+      await getStore('pannello').setJSON('modelli', list);
+      return json({ ok: true, modelli: list });
     }
 
     // --- statistiche ---

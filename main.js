@@ -302,4 +302,31 @@ var GA_ID='';
     marks.forEach(function(m){if(p>=m-1&&!done[m]){done[m]=1;wlwTrack('scroll_depth',{percent_scrolled:m})}});
   }
   addEventListener('scroll',sc,{passive:true});
+
+  // provenienza delle richieste: pagina di ingresso e da dove arriva il visitatore (solo per questa visita)
+  (function(){
+    var k='lw-src',src=null;
+    try{src=JSON.parse(sessionStorage.getItem(k)||'null')}catch(e){}
+    if(!src){
+      var q=new URLSearchParams(location.search),r='',fonte='';
+      try{r=document.referrer?new URL(document.referrer).hostname:''}catch(e){}
+      if(r===location.hostname)r='';
+      if(q.get('utm_source'))fonte=q.get('utm_source');
+      else if(q.get('gclid'))fonte='Google Ads';
+      else if(q.get('fbclid'))fonte='Facebook';
+      else if(/(^|\.)google\./.test(r))fonte='Google';
+      else if(/bing\.|duckduckgo|yahoo|ecosia/.test(r))fonte='Altri motori di ricerca';
+      else if(/facebook|fb\.|messenger/.test(r))fonte='Facebook';
+      else if(/instagram/.test(r))fonte='Instagram';
+      else if(/linkedin|lnkd/.test(r))fonte='LinkedIn';
+      else if(r)fonte=r.replace(/^www\./,'');
+      else fonte='Accesso diretto';
+      src={ingresso:location.pathname,fonte:fonte.slice(0,80),campagna:(q.get('utm_campaign')||'').slice(0,80)};
+      try{sessionStorage.setItem(k,JSON.stringify(src))}catch(e){}
+    }
+    [].forEach.call(document.querySelectorAll('form'),function(f){
+      var set=function(n,v){var i=f.querySelector('input[name="'+n+'"]');if(i)i.value=v||''};
+      set('pagina_invio',location.pathname);set('pagina_ingresso',src.ingresso);set('fonte',src.fonte);set('campagna',src.campagna);
+    });
+  })();
 })();
