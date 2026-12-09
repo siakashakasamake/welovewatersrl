@@ -1,0 +1,9 @@
+{
+  "name": "lovewater-sito",
+  "private": true,
+  "type": "module",
+  "description": "Sito Love Water con pannello di gestione (funzioni Netlify)",
+  "dependencies": {
+    "@netlify/blobs": "^8.2.0"
+  }
+}

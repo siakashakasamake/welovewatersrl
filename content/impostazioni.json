@@ -1,0 +1,21 @@
+{
+ "telefono": "+39 0523 651723",
+ "cellulare": "+39 339 8787253",
+ "email": "direzione@welovewater.it",
+ "via": "Via Roma",
+ "civico": "7/D",
+ "cap": "29027",
+ "comune": "Podenzano",
+ "provincia": "PC",
+ "ragione_sociale": "Lovewater di Andrew John Sola",
+ "piva": "01736130335",
+ "orari": {
+  "feriali": [
+   "7:00",
+   "17:00"
+  ],
+  "sabato": null,
+  "domenica": null
+ },
+ "ga_id": ""
+}

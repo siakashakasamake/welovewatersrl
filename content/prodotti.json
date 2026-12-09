@@ -1,0 +1,368 @@
+{
+ "prodotti-addolcimento.html": {
+  "titoletto": "I nostri modelli",
+  "titolo": "Addolcitori per ogni esigenza, dalla cucina all’industria.",
+  "introduzione": "Tutti i modelli hanno rigenerazione volumetrica digitale, resine di grado alimentare e consumano circa 1 kg di sale ogni 1.000 litri d’acqua (con durezza 25 °F). Conforme al D.M. 25/2012 e al D.M. 174/2004.",
+  "nota": "<div class=\"note\"><svg class=\"ico\" aria-hidden=\"true\"><use href=\"#i-alert\"/></svg><p><b>La resa dipende dalla tua acqua.</b> La durezza cambia molto da zona a zona e influisce sulla scelta del modello: il nostro ufficio tecnico ti aiuta a dimensionare l’impianto giusto.</p><a href=\"contatti.html?ambito=Altro&tema=Addolcimento\" class=\"btn btn-o\">Chiedi al tecnico <svg class=\"ico\" aria-hidden=\"true\"><use href=\"#i-arrow\"/></svg></a></div>",
+  "modelli": [
+   {
+    "nome": "M-Soft 05",
+    "tipo": "Cabinato compatto",
+    "descrizione": "Il più compatto della gamma: pensato per chi ha poco spazio, si installa anche sotto il lavello.",
+    "specifiche": [
+     [
+      "Portata max",
+      "500 L/h"
+     ],
+     [
+      "Resina",
+      "5 L"
+     ],
+     [
+      "Attacchi",
+      "3/4\""
+     ],
+     [
+      "Ingombro",
+      "20 × 38 × 51 cm"
+     ],
+     [
+      "Garanzia",
+      "2 anni, estendibile a 3"
+     ]
+    ],
+    "foto": "",
+    "pdf": "schede/m-soft-05-addolcitore.pdf",
+    "anteprima": "schede/anteprime/m-soft-05-addolcitore.webp"
+   },
+   {
+    "nome": "C-Soft",
+    "tipo": "Cabinato",
+    "descrizione": "Robusto e completo per la casa: auto-disinfezione con resine argentizzate, by-pass rapido e diagnostica integrati.",
+    "specifiche": [
+     [
+      "Modelli",
+      "13 · 16 · 21"
+     ],
+     [
+      "Portata max",
+      "800 – 1.300 L/h"
+     ],
+     [
+      "Attacchi",
+      "1\""
+     ],
+     [
+      "Garanzia",
+      "2 anni, estendibile a 5"
+     ]
+    ],
+    "foto": "",
+    "pdf": "schede/c-soft-addolcitore.pdf",
+    "anteprima": "schede/anteprime/c-soft-addolcitore.webp"
+   },
+   {
+    "nome": "R-Soft",
+    "tipo": "Doppio corpo",
+    "descrizione": "L’addolcitore standard con un ottimo rapporto qualità/prezzo, con auto-disinfezione e regolazione della durezza.",
+    "specifiche": [
+     [
+      "Modelli",
+      "12 · 18 · 25"
+     ],
+     [
+      "Portata max",
+      "800 – 1.800 L/h"
+     ],
+     [
+      "Attacchi",
+      "3/4\""
+     ],
+     [
+      "Garanzia",
+      "2 anni, estendibile a 3"
+     ]
+    ],
+    "foto": "",
+    "pdf": "schede/r-soft-addolcitore.pdf",
+    "anteprima": "schede/anteprime/r-soft-addolcitore.webp"
+   },
+   {
+    "nome": "B-Soft",
+    "tipo": "Doppio corpo",
+    "descrizione": "Per case grandi, condomini e attività: valvola Made in USA, statistiche dei consumi e check-up rapido.",
+    "specifiche": [
+     [
+      "Modelli",
+      "21 · 30 · 50 · 75 · 100"
+     ],
+     [
+      "Portata max",
+      "1.300 – 5.000 L/h"
+     ],
+     [
+      "Attacchi",
+      "1\""
+     ],
+     [
+      "Garanzia",
+      "2 anni, estendibile a 5"
+     ]
+    ],
+    "foto": "",
+    "pdf": "schede/b-soft-addolcitore.pdf",
+    "anteprima": "schede/anteprime/b-soft-addolcitore.webp"
+   },
+   {
+    "nome": "Twin-Soft",
+    "tipo": "Doppia colonna · erogazione continua",
+    "descrizione": "Due bombole che si alternano: acqua addolcita 24 ore su 24. Ideale a monte di generatori di vapore, osmosi, autolavaggi.",
+    "specifiche": [
+     [
+      "Modelli",
+      "25 · 40 · 50 · 75 · 100"
+     ],
+     [
+      "Portata max",
+      "1.500 – 6.000 L/h"
+     ],
+     [
+      "Attacchi",
+      "1\""
+     ],
+     [
+      "Garanzia",
+      "2 anni, estendibile a 5"
+     ]
+    ],
+    "foto": "",
+    "pdf": "schede/twin-soft-1-addolcitore.pdf",
+    "anteprima": "schede/anteprime/twin-soft-1-addolcitore.webp"
+   },
+   {
+    "nome": "Twin-Soft CK 1¼\"",
+    "tipo": "Doppia colonna · industriale",
+    "descrizione": "Versione per portate maggiori, con valvola di scambio a 3 vie gestita elettronicamente.",
+    "specifiche": [
+     [
+      "Modelli",
+      "50 · 75 · 100 · 150 · 200"
+     ],
+     [
+      "Portata max",
+      "2.500 – 7.600 L/h"
+     ],
+     [
+      "Attacchi",
+      "1¼\""
+     ],
+     [
+      "Garanzia",
+      "2 anni, estendibile a 5"
+     ]
+    ],
+    "foto": "",
+    "pdf": "schede/twin-soft-1-25-addolcitore.pdf",
+    "anteprima": "schede/anteprime/twin-soft-1-25-addolcitore.webp"
+   },
+   {
+    "nome": "G-Soft 1½\"",
+    "tipo": "Industriale",
+    "descrizione": "Addolcitori automatici per grandi utenze, industria e agricoltura.",
+    "specifiche": [
+     [
+      "Modelli",
+      "100 · 150 · 200 · 250 · 350"
+     ],
+     [
+      "Portata max",
+      "5.000 – 12.500 L/h"
+     ],
+     [
+      "Attacchi",
+      "1½\""
+     ],
+     [
+      "Garanzia",
+      "2 anni, estendibile a 5"
+     ]
+    ],
+    "foto": "",
+    "pdf": "schede/g-soft-1-5-addolcitore.pdf",
+    "anteprima": "schede/anteprime/g-soft-1-5-addolcitore.webp"
+   },
+   {
+    "nome": "G-Soft 2\"",
+    "tipo": "Industriale",
+    "descrizione": "La serie più grande, per portate fino a 25.000 litri all’ora.",
+    "specifiche": [
+     [
+      "Modelli",
+      "150 · 200 · 250 · 350 · 500"
+     ],
+     [
+      "Portata max",
+      "7.500 – 25.000 L/h"
+     ],
+     [
+      "Attacchi",
+      "2\""
+     ],
+     [
+      "Garanzia",
+      "2 anni, estendibile a 5"
+     ]
+    ],
+    "foto": "",
+    "pdf": "schede/g-soft-2-addolcitore.pdf",
+    "anteprima": "schede/anteprime/g-soft-2-addolcitore.webp"
+   }
+  ]
+ },
+ "prodotti-dosaggio.html": {
+  "titoletto": "I nostri modelli",
+  "titolo": "Sistemi di dosaggio: i nostri modelli.",
+  "introduzione": "",
+  "nota": "",
+  "modelli": []
+ },
+ "prodotti-filtrazione.html": {
+  "titoletto": "I nostri modelli",
+  "titolo": "Filtrazione: i nostri modelli.",
+  "introduzione": "",
+  "nota": "",
+  "modelli": []
+ },
+ "prodotti-legionella.html": {
+  "titoletto": "I nostri modelli",
+  "titolo": "Sistemi per il controllo della Legionella: i nostri modelli.",
+  "introduzione": "",
+  "nota": "",
+  "modelli": []
+ },
+ "prodotti-microfiltrazione.html": {
+  "titoletto": "Il nostro impianto",
+  "titolo": "GluGlu: ultrafiltrazione senza corrente elettrica.",
+  "introduzione": "Per chi vuole un passo in più rispetto al carbone attivo, senza togliere i sali minerali. Conforme al D.M. 25/2012 e al D.M. 174/2004.",
+  "nota": "",
+  "modelli": [
+   {
+    "nome": "GluGlu",
+    "tipo": "Ultrafiltrazione a membrana",
+    "descrizione": "Membrana a fibra cava che produce acqua purissima sfruttando solo la pressione di rete. Non rimuove i minerali. Elegante e sottile: si installa in verticale, in orizzontale o nello zoccolo della cucina. Rubinetto incluso.",
+    "specifiche": [
+     [
+      "Produzione",
+      "circa 1.800 L/giorno"
+     ],
+     [
+      "Pre-filtro",
+      "Carbon block 5 µm"
+     ],
+     [
+      "Pressione",
+      "1 – 5 bar"
+     ],
+     [
+      "Corrente",
+      "Non necessaria"
+     ],
+     [
+      "Garanzia",
+      "2 anni, fino a 5 con Osmo-V"
+     ]
+    ],
+    "foto": "",
+    "pdf": "schede/gluglu-ultrafiltrazione.pdf",
+    "anteprima": "schede/anteprime/gluglu-ultrafiltrazione.webp"
+   }
+  ]
+ },
+ "prodotti-osmosi-inversa.html": {
+  "titoletto": "Il nostro impianto",
+  "titolo": "Osmotronic LCD-01: professionale, anche per la casa.",
+  "introduzione": "Nato per l’uso professionale e oggi scelto anche in casa da chi vuole il massimo dell’affidabilità. Conforme al D.M. 25/2012 e al D.M. 174/2004.",
+  "nota": "<div class=\"note\"><svg class=\"ico\" aria-hidden=\"true\"><use href=\"#i-shield\"/></svg><p><b>Servizio Osmo-V:</b> garanzia full-service fino a 5 anni, 2 analisi dell’acqua gratuite all’anno, sostituzione cartucce e sanificazione annuale. <a href=\"assistenza.html#osmo-v\">Scopri il servizio</a></p></div>",
+  "modelli": [
+   {
+    "nome": "Osmotronic LCD-01",
+    "tipo": "Osmosi inversa a produzione diretta",
+    "descrizione": "Pompa da 200 W raffreddata a liquido: produce anche in continuo e in ambienti chiusi. Display LCD, allarmi anti-allagamento, cartucce e conducibilità, lavaggio automatico delle membrane.",
+    "specifiche": [
+     [
+      "Produzione",
+      "100 – 140 L/h"
+     ],
+     [
+      "Abbattimento salino",
+      "95% medio"
+     ],
+     [
+      "Membrane",
+      "2 × 180 GPD"
+     ],
+     [
+      "Chassis",
+      "Acciaio inox AISI 304"
+     ],
+     [
+      "Ingombro",
+      "10,7 × 40 × 42,5 cm"
+     ],
+     [
+      "Garanzia",
+      "2 anni, fino a 5 con Osmo-V"
+     ]
+    ],
+    "foto": "",
+    "pdf": "schede/osmotronic-lcd-01-osmosi-inversa.pdf",
+    "anteprima": "schede/anteprime/osmotronic-lcd-01-osmosi-inversa.webp"
+   }
+  ]
+ },
+ "prodotti-potabilizzazione.html": {
+  "titoletto": "Un esempio della nostra gamma",
+  "titolo": "Deferrizzatore DFE 36-750P.",
+  "introduzione": "Impianti di deferrizzazione per acqua di pozzo a uso potabile, alimentare e industriale. Conforme al D.M. 25/2012 e al D.M. 174/2004.",
+  "nota": "",
+  "modelli": [
+   {
+    "nome": "DFE 36-750P",
+    "tipo": "Deferrizzatore a colonna multistrato",
+    "descrizione": "Rimuove ferro e manganese con un letto filtrante di quarziti e biossido di manganese. Richiede una pre-ossidazione con dosaggio di ipoclorito di sodio.",
+    "specifiche": [
+     [
+      "Portata di esercizio",
+      "14 m³/h con ferro 1,5 ppm"
+     ],
+     [
+      "Portata di punta",
+      "26 m³/h"
+     ],
+     [
+      "Valvola",
+      "Clack WS2 Made in USA"
+     ],
+     [
+      "Attacchi",
+      "2\""
+     ],
+     [
+      "Pressione",
+      "2,5 – 6,5 bar"
+     ]
+    ],
+    "foto": "",
+    "pdf": "schede/dfe-36-750p-deferrizzatore.pdf",
+    "anteprima": "schede/anteprime/dfe-36-750p-deferrizzatore.webp"
+   }
+  ]
+ },
+ "prodotti-refrigeratori-gasatori.html": {
+  "titoletto": "I nostri modelli",
+  "titolo": "Refrigeratori e gasatori: i nostri modelli.",
+  "introduzione": "",
+  "nota": "",
+  "modelli": []
+ }
+}
