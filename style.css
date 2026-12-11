@@ -995,3 +995,19 @@ html.no-intro .intro{display:none}
 .intro.done{transform:none;opacity:0!important;filter:blur(14px);visibility:hidden}
 .intro-in{transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .6s ease,filter .6s ease}
 .intro.done .intro-in{transform:scale(1.18);opacity:0;filter:blur(8px);animation:none}
+
+/* ===== effetti GSAP (fx.js) ===== */
+.fx .hero-bg{scale:var(--hs,1)}
+.fx main h2 .w{display:inline-block;will-change:transform,filter}
+.fx .steps{position:relative}
+.steps-line{position:absolute;left:0;right:0;top:0;height:2px;margin-top:-.5px;background:linear-gradient(90deg,var(--sky),#fff);transform-origin:0 50%;transform:scaleX(0);box-shadow:0 0 14px rgba(120,200,255,.7);pointer-events:none;border-radius:2px}
+.fx .steps li .n{transition:color .5s,text-shadow .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.fx .steps li.lit .n{color:#fff;text-shadow:0 0 24px rgba(120,200,255,.8);transform:translateY(-4px)}
+.fx .mq-track span{display:inline-block}
+.fx .tilt{transform:perspective(900px) rotateX(calc(var(--rx,0)*1deg)) rotateY(calc(var(--ry,0)*1deg));transition:transform 0s,opacity .9s,border-color .3s,background .3s}
+.fx .tilt.cp:hover,.fx .tilt.why-i:hover{transform:perspective(900px) translateY(-4px) rotateX(calc(var(--rx,0)*1deg)) rotateY(calc(var(--ry,0)*1deg))}
+.fx .tilt{position:relative}
+.glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.16),transparent 45%);opacity:0;transition:opacity .4s}
+.tilt:hover>.glare{opacity:1}
+.hero h1 em{background-image:linear-gradient(100deg,#fff 5%,var(--sky) 30%,#fff 55%,var(--sky) 80%,#fff 100%);background-size:200% 100%;animation:shine 7s linear infinite}
+@keyframes shine{0%{background-position:0 0}100%{background-position:-200% 0}}

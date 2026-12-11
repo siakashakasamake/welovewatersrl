@@ -123,7 +123,9 @@ document.querySelectorAll('form.form').forEach(function(f){
   var lenis=null;
   if(!RM&&window.Lenis){
     try{lenis=new Lenis({duration:1.15,easing:function(t){return Math.min(1,1.001-Math.pow(2,-10*t))},smoothWheel:true});
-      (function raf(t){lenis.raf(t);requestAnimationFrame(raf)})(performance.now());}catch(e){lenis=null}
+      window.wlwLenis=lenis;
+      if(window.gsap){gsap.ticker.add(function(t){lenis.raf(t*1000)});gsap.ticker.lagSmoothing(0)}
+      else (function raf(t){lenis.raf(t);requestAnimationFrame(raf)})(performance.now());}catch(e){lenis=null}
   }
   document.querySelectorAll('a[href^="#"]').forEach(function(a){
     a.addEventListener('click',function(e){
