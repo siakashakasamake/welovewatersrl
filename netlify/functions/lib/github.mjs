@@ -4,7 +4,7 @@ const API = 'https://api.github.com';
 
 const cfg = () => ({
   token: process.env.GITHUB_TOKEN,
-  repo: process.env.GITHUB_REPO,
+  repo: process.env.GITHUB_REPO || 'siakashakasamake/welovewatersrl',
   branch: process.env.GITHUB_BRANCH || 'main',
 });
 

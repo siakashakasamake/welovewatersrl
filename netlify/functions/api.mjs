@@ -14,7 +14,10 @@ const fail = (msg, status = 400) => json({ errore: msg }, status);
 // ---------- accesso ----------
 const COOKIE = 'lw_pannello';
 const DURATA = 12 * 3600 * 1000;
-const secret = () => process.env.SESSION_SECRET || '';
+// SESSION_SECRET è facoltativo: se manca, la firma deriva dalla password
+// (cambiando la password si chiudono anche tutte le sessioni aperte).
+const secret = () => process.env.SESSION_SECRET
+  || (process.env.ADMIN_PASSWORD ? crypto.createHash('sha256').update('lw-sessione:' + process.env.ADMIN_PASSWORD).digest('hex') : '');
 const sign = (v) => crypto.createHmac('sha256', secret()).update(v).digest('base64url');
 const same = (a, b) => { const x = Buffer.from(String(a)), y = Buffer.from(String(b)); return x.length === y.length && crypto.timingSafeEqual(x, y); };
 
