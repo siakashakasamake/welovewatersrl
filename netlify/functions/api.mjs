@@ -57,34 +57,21 @@ function checkFiles(files) {
 }
 const nomePagina = (html, f) => (f === 'index.html' ? 'Home' : ((/<title>([^<—]*)/.exec(html) || [])[1] || f).trim());
 
-const netlify = async (path, opts = {}) => {
-  if (!process.env.NETLIFY_TOKEN) throw Object.assign(new Error('Collegamento a Netlify non configurato (NETLIFY_TOKEN)'), { status: 503 });
-  const r = await fetch('https://api.netlify.com/api/v1' + path, { ...opts, headers: { Authorization: `Bearer ${process.env.NETLIFY_TOKEN}`, ...(opts.headers || {}) } });
-  if (!r.ok) throw Object.assign(new Error('Netlify ' + r.status), { status: 502 });
-  return r.status === 204 ? null : r.json();
-};
-const siteId = (context) => (context.site && context.site.id) || process.env.SITE_ID;
-
 // ---------- richieste arrivate dai moduli ----------
 const NOMI_MODULI = { contatti: 'Contatti', preventivo: 'Preventivo', assistenza: 'Assistenza' };
-async function richieste(context) {
+async function richieste() {
   const store = getStore('pannello');
-  const all = [];
-  for (let page = 1; page <= 3; page++) {
-    const list = await netlify(`/sites/${siteId(context)}/submissions?per_page=100&page=${page}`);
-    all.push(...list);
-    if (list.length < 100) break;
-  }
+  const { blobs } = await store.list({ prefix: 'modulo/' });
+  const all = (await Promise.all(blobs.map((b) => store.get(b.key, { type: 'json' })))).filter(Boolean);
   const stati = (await store.get('richieste', { type: 'json' })) || {};
-  return all.map((s) => {
-    const d = { ...(s.data || {}) };
-    for (const k of ['ip', 'user_agent', 'referrer', 'bot-field', 'form-name']) delete d[k];
+  return all.sort((x, y) => (x.data < y.data ? 1 : -1)).map((s) => {
+    const d = { ...(s.campi || {}) };
     const prov = { pagina: d.pagina_invio || '', ingresso: d.pagina_ingresso || '', fonte: d.fonte || '', campagna: d.campagna || '' };
     for (const k of ['pagina_invio', 'pagina_ingresso', 'fonte', 'campagna']) delete d[k];
     const st = stati[s.id] || {};
     return {
-      id: s.id, numero: s.number, modulo: NOMI_MODULI[s.form_name] || s.form_name, data: s.created_at,
-      nome: d.nome || s.name || [d.first_name, d.last_name].filter(Boolean).join(' ') || '',
+      id: s.id, numero: s.numero, modulo: NOMI_MODULI[s.modulo] || s.modulo, data: s.data,
+      nome: d.nome || s.nome || '',
       email: d.email || s.email || '', telefono: d.telefono || d.tel || '',
       campi: d, stato: st.stato || 'nuova', nota: st.nota || '',
       provenienza: prov,
@@ -128,16 +115,9 @@ export default async (req, context) => {
     if (!me) return fail('Accesso richiesto', 401);
     if (m !== 'GET' && req.headers.get('x-pannello') !== '1') return fail('Richiesta non valida', 400);
 
-    if (route === 'me') return json({ email: me.email, config: { github: !!process.env.GITHUB_TOKEN, netlify: !!process.env.NETLIFY_TOKEN, ga: GA.configured() } });
+    if (route === 'me') return json({ email: me.email, config: { github: !!process.env.GITHUB_TOKEN, netlify: true, ga: GA.configured() } });
 
-    if (route === 'stato') {
-      let deploy = null;
-      if (process.env.NETLIFY_TOKEN) {
-        const [d] = await netlify(`/sites/${siteId(context)}/deploys?per_page=1`);
-        deploy = d ? { stato: d.state, creato: d.created_at, pubblicato: d.published_at, errore: d.error_message || '' } : null;
-      }
-      return json({ deploy });
-    }
+    if (route === 'stato') return json({ deploy: null });
 
     // --- testi e foto delle pagine ---
     if (route === 'pagine' && m === 'GET') {
@@ -229,7 +209,7 @@ export default async (req, context) => {
     }
 
     // --- richieste ---
-    if (route === 'richieste' && m === 'GET') return json(await richieste(context));
+    if (route === 'richieste' && m === 'GET') return json(await richieste());
     if (route === 'richieste' && m === 'POST') {
       const b = await req.json();
       if (!/^[a-f0-9]{24}$/.test(b.id || '')) return fail('Richiesta non valida');
@@ -242,8 +222,8 @@ export default async (req, context) => {
     if (route === 'richieste' && m === 'DELETE') {
       const id = url.searchParams.get('id') || '';
       if (!/^[a-f0-9]{24}$/.test(id)) return fail('Richiesta non valida');
-      await netlify(`/submissions/${id}`, { method: 'DELETE' });
       const store = getStore('pannello');
+      await store.delete('modulo/' + id);
       const stati = (await store.get('richieste', { type: 'json' })) || {};
       delete stati[id];
       await store.setJSON('richieste', stati);

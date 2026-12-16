@@ -439,7 +439,7 @@ function setPill(kind,text){var p=$('#pill');p.className='pill'+(kind?' '+kind:'
 function checkDeploy(after){
   clearTimeout(pollT);
   api('stato').then(function(s){
-    var d=s.deploy;if(!d){setPill('', 'Sito online');return}
+    var d=s.deploy;if(!d){setPill('',after?'Online tra circa un minuto':'Sito online');if(after)pollT=setTimeout(function(){setPill('','Sito online')},70000);return}
     if(['building','enqueued','uploading','uploaded','preparing','prepared','processing','new'].indexOf(d.stato)>=0||after){
       setPill('busy','Pubblicazione in corso…');pollT=setTimeout(function(){checkDeploy(false)},after?8000:5000);return}
     if(d.stato==='error'){setPill('err','Pubblicazione non riuscita');return}

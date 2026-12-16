@@ -20,14 +20,14 @@ Il pannello si può installare sul telefono come un'app: su iPhone da Safari →
 ## Come funziona
 
 - **Salvataggi.** Ogni salvataggio diventa un commit su GitHub. Netlify ripubblica il sito da solo in circa un minuto, e lo storico permette di tornare indietro.
-- **Richieste.** Si leggono dai moduli Netlify. Stato e note sono salvati in Netlify Blobs.
+- **Richieste.** Ogni modulo inviato viene salvato in Netlify Blobs dalla funzione `submission-created`, insieme a stato e note. Nessuna chiave Netlify necessaria.
 - **Statistiche.** Si leggono dall'API Google Analytics Data con un account di servizio in sola lettura.
 - **Testi modificabili.** Gli elementi hanno l'attributo `data-k` (blocchi ripetibili: `data-r`). I modelli dei prodotti stanno tra `<!--modelli:start-->` e `<!--modelli:end-->` e i dati sono in `content/prodotti.json`. I contatti sono in `content/impostazioni.json`.
 
 ## Messa in funzione (una volta sola)
 
 1. **Collegare il sito a GitHub.** Netlify → progetto *lovewater* → *Project configuration* → *Build & deploy* → *Link repository*. Scegli `siakashakasamake/welovewatersrl`, ramo `main`. Le impostazioni di build sono già in `netlify.toml`.
-2. **Accendere i moduli.** Netlify → *Forms* → *Enable form detection*, e poi aggiungi la notifica email.
+2. **Accendere i moduli.** Netlify → *Forms* → *Enable form detection*, e poi aggiungi la notifica email. Ogni modulo inviato viene salvato da solo nel pannello dalla funzione `submission-created`: non serve nessuna chiave Netlify. Le richieste arrivate prima dell'attivazione restano visibili solo in Netlify → *Forms*.
 3. **Variabili d'ambiente.** Netlify → *Project configuration* → *Environment variables*:
 
 | Variabile | Valore |
@@ -38,7 +38,6 @@ Il pannello si può installare sul telefono come un'app: su iPhone da Safari →
 | `GITHUB_TOKEN` | token *fine-grained* GitHub, solo per questo repository, permesso *Contents: Read and write* |
 | `GITHUB_REPO` | `siakashakasamake/welovewatersrl` |
 | `GITHUB_BRANCH` | `main` |
-| `NETLIFY_TOKEN` | *Personal access token* di Netlify (User settings → Applications) |
 | `GA_PROPERTY_ID` | facoltativo: ID numerico della proprietà GA4 (Amministrazione → Dettagli proprietà) |
 | `GA_CLIENT_EMAIL` | facoltativo: email dell'account di servizio Google Cloud |
 | `GA_PRIVATE_KEY` | facoltativo: chiave privata dell'account di servizio (dal file JSON) |
