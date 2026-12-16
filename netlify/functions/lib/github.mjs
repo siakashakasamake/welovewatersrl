@@ -10,7 +10,7 @@ const cfg = () => ({
 
 async function gh(path, opts = {}) {
   const { token, repo } = cfg();
-  if (!token || !repo) throw Object.assign(new Error('Collegamento a GitHub non configurato (GITHUB_TOKEN, GITHUB_REPO)'), { status: 503 });
+  if (!token || !repo) throw Object.assign(new Error('Le modifiche al sito non sono ancora attive: manca la chiave GitHub (GITHUB_TOKEN) su Netlify. Contatta chi gestisce il sito.'), { status: 503 });
   const url = path.startsWith('http') ? path : `${API}/repos/${repo}${path}`;
   const r = await fetch(url, {
     ...opts,
@@ -25,6 +25,7 @@ async function gh(path, opts = {}) {
   });
   if (!r.ok) {
     const t = await r.text();
+    if (r.status === 401 || r.status === 403) throw Object.assign(new Error('La chiave GitHub è scaduta o non ha i permessi giusti: le modifiche al sito non si possono salvare. Contatta chi gestisce il sito per rinnovarla.'), { status: 503 });
     throw Object.assign(new Error(`GitHub ${r.status}: ${t.slice(0, 200)}`), { status: r.status === 404 ? 404 : 502 });
   }
   return r.status === 204 ? null : r.json();
