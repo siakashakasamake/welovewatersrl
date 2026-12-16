@@ -27,7 +27,7 @@ Il pannello si può installare sul telefono come un'app: su iPhone da Safari →
 ## Messa in funzione (una volta sola)
 
 1. **Collegare il sito a GitHub.** Netlify → progetto *lovewaterpiacenza* → *Project configuration* → *Build & deploy* → *Link repository*. Scegli `siakashakasamake/welovewatersrl`, ramo `main`. Le impostazioni di build sono già in `netlify.toml`.
-2. **Accendere i moduli.** Netlify → *Forms* → *Enable form detection*, e poi aggiungi la notifica email. Ogni modulo inviato viene salvato da solo nel pannello dalla funzione `submission-created`: non serve nessuna chiave Netlify. Le richieste arrivate prima dell'attivazione restano visibili solo in Netlify → *Forms*.
+2. **Accendere i moduli** (fatto il 16/12/2026). Netlify → *Forms* → *Enable form detection*, e poi aggiungi la notifica email. Ogni modulo inviato viene salvato da solo nel pannello dalla funzione `submission-created`: non serve nessuna chiave Netlify. Le richieste arrivate prima dell'attivazione restano visibili solo in Netlify → *Forms*.
 3. **Variabili d'ambiente.** Bastano `ADMIN_PASSWORD` e `GITHUB_TOKEN`; le altre sono facoltative. Netlify → *Project configuration* → *Environment variables*:
 
 | Variabile | Valore |
