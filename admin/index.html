@@ -388,8 +388,7 @@ var demo=(function(){
   var storico=[
     {sha:'a'.repeat(40),titolo:'Prodotti "Addolcimento": 8 modelli',pannello:true,data:h(26),autore:'Pannello Love Water'},
     {sha:'b'.repeat(40),titolo:'Pagina "Domande frequenti": testi',pannello:true,data:h(75),autore:'Pannello Love Water'},
-    {sha:'c'.repeat(40),titolo:'Indirizzi del sito su lovewaterpiacenza.netlify.app in attesa del dominio',pannello:false,data:h(160),autore:'Sviluppo sito'},
-    {sha:'d'.repeat(40),titolo:'Ragione sociale Lovewater di Andrew John Sola ed email direzione@welovewater.it',pannello:false,data:h(190),autore:'Sviluppo sito'}];
+    ];
   function wait(v){return new Promise(function(r){setTimeout(function(){r(JSON.parse(JSON.stringify(v)))},350)})}
   return function(path,opt){
     var m=(opt&&opt.method)||'GET',b=opt&&opt.body?JSON.parse(opt.body):{},q=path.split('?')[1]||'',route=path.split('?')[0];
@@ -1059,6 +1058,8 @@ function modelliEditor(box){
 function vStorico(){
   var v=$('#view');v.innerHTML=loading();
   api('storico').then(function(h){
+    h=h.filter(function(c){return c.pannello});
+    if(!h.length){v.innerHTML='<p class="muted">Nessuna modifica ancora. Qui compariranno i salvataggi fatti dal pannello (testi, foto, prodotti, impostazioni) e potrai annullarli.</p>';return}
     v.innerHTML='<p class="muted" style="margin-bottom:14px">Ogni salvataggio viene registrato. Se qualcosa non va, puoi annullare una modifica e il sito torna com’era prima di quel salvataggio.</p><div class="list">'+
       h.map(function(c){return '<div class="hist"><span class="dot'+(c.pannello?'':' dev')+'"></span><div><b>'+esc(c.titolo)+'</b><small>'+esc(fmtDate(c.data,true))+' · '+(c.pannello?'dal pannello':'sviluppo del sito')+'</small></div><button class="btn o s" data-sha="'+esc(c.sha)+'" data-t="'+esc(c.titolo)+'">'+ico('undo')+'Annulla</button></div>'}).join('')+'</div>';
     $$('[data-sha]',v).forEach(function(b){b.onclick=function(){confirmBox('Annullare questa modifica?','«'+esc(b.dataset.t)+'»<br>Le pagine coinvolte torneranno com’erano prima di questo salvataggio.','Annulla la modifica',true).then(function(ok){if(!ok)return;b.disabled=true;

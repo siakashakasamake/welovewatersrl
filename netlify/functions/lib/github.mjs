@@ -88,13 +88,15 @@ export async function commit(files, message) {
   return { sha: c.sha };
 }
 
+// solo i salvataggi fatti dal pannello: le modifiche di sviluppo restano nascoste
+const MARCA = 'Modifica fatta dal pannello di gestione.';
 export async function history(limit = 40) {
   const { branch } = cfg();
-  const list = await gh(`/commits?sha=${encodeURIComponent(branch)}&per_page=${limit}`);
-  return list.map((c) => ({
+  const list = await gh(`/commits?sha=${encodeURIComponent(branch)}&per_page=100`);
+  return list.filter((c) => c.commit.message.includes(MARCA)).slice(0, limit).map((c) => ({
     sha: c.sha,
     titolo: c.commit.message.split('\n')[0],
-    pannello: c.commit.message.includes('Modifica fatta dal pannello di gestione.'),
+    pannello: true,
     data: c.commit.author.date,
     autore: c.commit.author.name,
   }));
@@ -103,6 +105,7 @@ export async function history(limit = 40) {
 // annulla un salvataggio riportando i file com'erano prima
 export async function revert(sha) {
   const c = await gh(`/commits/${sha}`);
+  if (!c.commit.message.includes(MARCA)) throw Object.assign(new Error('Si possono annullare solo le modifiche fatte dal pannello'), { status: 400 });
   const parent = c.parents[0] && c.parents[0].sha;
   if (!parent) throw Object.assign(new Error('Questa modifica non si può annullare'), { status: 400 });
   const files = await Promise.all(c.files.map(async (f) => {
