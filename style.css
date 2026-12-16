@@ -1,4 +1,4 @@
-/* We Love Water — impaginazione fotografica: foto a tutto schermo, sezioni alternate foto/testo, accento blu del marchio */
+/* Love Water — impaginazione fotografica: foto a tutto schermo, sezioni alternate foto/testo, accento blu del marchio */
 :root{
   --ink:#06123a;          /* blu notte, derivato dal blu profondo del logo */
   --ink-2:#0b1d57;
@@ -825,7 +825,7 @@ html.no-intro .intro{display:none}
   .hero-chips{padding-top:26px}
 }
 @media (max-width:760px){.hero-chips{margin-inline:0!important;width:100%}}
-/* intro: la scritta We Love Water compare davvero (prima restava invisibile) */
+/* intro: la scritta Love Water compare davvero (prima restava invisibile) */
 @keyframes introWord{from{opacity:0;transform:translateY(14px);letter-spacing:.5em}to{opacity:1;transform:none;letter-spacing:.06em}}
 .intro-in{gap:22px}
 .intro-drop{width:86px}

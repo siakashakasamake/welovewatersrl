@@ -1,6 +1,6 @@
 # Pannello di gestione Love Water
 
-Indirizzo: **https://welovewater.netlify.app/admin/**. Lo usa una sola persona: il titolare.
+Indirizzo: **https://lovewater.netlify.app/admin/**. Lo usa una sola persona: il titolare.
 
 ## Cosa fa
 
@@ -26,7 +26,7 @@ Il pannello si può installare sul telefono come un'app: su iPhone da Safari →
 
 ## Messa in funzione (una volta sola)
 
-1. **Collegare il sito a GitHub.** Netlify → progetto *welovewater* → *Project configuration* → *Build & deploy* → *Link repository*. Scegli `siakashakasamake/welovewatersrl`, ramo `main`. Le impostazioni di build sono già in `netlify.toml`.
+1. **Collegare il sito a GitHub.** Netlify → progetto *lovewater* → *Project configuration* → *Build & deploy* → *Link repository*. Scegli `siakashakasamake/welovewatersrl`, ramo `main`. Le impostazioni di build sono già in `netlify.toml`.
 2. **Accendere i moduli.** Netlify → *Forms* → *Enable form detection*, e poi aggiungi la notifica email.
 3. **Variabili d'ambiente.** Netlify → *Project configuration* → *Environment variables*:
 

@@ -388,7 +388,7 @@ var demo=(function(){
   var storico=[
     {sha:'a'.repeat(40),titolo:'Prodotti "Addolcimento": 8 modelli',pannello:true,data:h(26),autore:'Pannello Love Water'},
     {sha:'b'.repeat(40),titolo:'Pagina "Domande frequenti": testi',pannello:true,data:h(75),autore:'Pannello Love Water'},
-    {sha:'c'.repeat(40),titolo:'Indirizzi del sito su welovewater.netlify.app in attesa del dominio',pannello:false,data:h(160),autore:'Sviluppo sito'},
+    {sha:'c'.repeat(40),titolo:'Indirizzi del sito su lovewater.netlify.app in attesa del dominio',pannello:false,data:h(160),autore:'Sviluppo sito'},
     {sha:'d'.repeat(40),titolo:'Ragione sociale Lovewater di Andrew John Sola ed email direzione@welovewater.it',pannello:false,data:h(190),autore:'Sviluppo sito'}];
   function wait(v){return new Promise(function(r){setTimeout(function(){r(JSON.parse(JSON.stringify(v)))},350)})}
   return function(path,opt){
@@ -587,7 +587,7 @@ function vPagine(){
     '<span class="tool" title="Formato del testo selezionato"><button data-cmd="bold" title="Grassetto"><b>B</b></button><button data-cmd="italic" title="Corsivo"><i>I</i></button><button data-cmd="link" title="Collegamento">🔗</button><button data-cmd="unlink" title="Togli collegamento" style="font-size:12px">⌀</button></span>'+
     '<span class="tool"><button data-dev="desk" title="Computer">'+ico('desk')+'</button><button data-dev="mob" title="Telefono">'+ico('mob')+'</button></span>'+
     '<button class="btn o s" id="edSeo">Titolo su Google</button><div class="sp" style="flex:1"></div><span class="count" id="edCount" hidden></span><button class="btn g s" id="edUndo" hidden>Annulla</button><button class="btn s" id="edSave" disabled>Salva modifiche</button></div>'+
-    '<div class="seo" id="seoBox" hidden><label class="f">Titolo nella scheda e su Google <small id="tl"></small><input type="text" id="seoT" maxlength="80"></label><label class="f">Descrizione su Google <small id="dl"></small><textarea id="seoD" maxlength="200" style="min-height:44px"></textarea></label><div class="gprev"><cite>welovewater.netlify.app › <span id="gpu"></span></cite><b id="gpt"></b><p id="gpd"></p></div></div>'+
+    '<div class="seo" id="seoBox" hidden><label class="f">Titolo nella scheda e su Google <small id="tl"></small><input type="text" id="seoT" maxlength="80"></label><label class="f">Descrizione su Google <small id="dl"></small><textarea id="seoD" maxlength="200" style="min-height:44px"></textarea></label><div class="gprev"><cite>lovewater.netlify.app › <span id="gpu"></span></cite><b id="gpt"></b><p id="gpd"></p></div></div>'+
     '<div class="note" id="edHelp">'+ico('info')+'<div><b>Come funziona:</b> clicca su un testo della pagina e scrivi. I testi modificati si colorano di arancione. Clicca su una foto per sostituirla. Nelle domande frequenti e negli elenchi puoi aggiungere o togliere voci. Poi premi <b>Salva modifiche</b>.</div></div>'+
     '<div class="ed-frame" id="edFrame"><div class="loading" style="width:100%">'+'<span class="spin"></span></div></div></div>';
   $('#edPage').onchange=function(){if(edDirty()&&!window.confirm('Hai modifiche non salvate in questa pagina. Vuoi cambiarla senza salvare?')){this.value=ED.f;return}ED.f=this.value;loadPage()};
