@@ -62,8 +62,27 @@ const NOMI_MODULI = { contatti: 'Contatti', preventivo: 'Preventivo', assistenza
 async function richieste() {
   const store = getStore('pannello');
   const { blobs } = await store.list({ prefix: 'modulo/' });
-  const all = (await Promise.all(blobs.map((b) => store.get(b.key, { type: 'json' })))).filter(Boolean);
+  let all = (await Promise.all(blobs.map((b) => store.get(b.key, { type: 'json' })))).filter(Boolean);
   const stati = (await store.get('richieste', { type: 'json' })) || {};
+  // privacy: dopo 24 mesi le richieste che non sono diventate clienti si cancellano da sole
+  const limite = new Date(Date.now() - 730 * 86400000).toISOString();
+  const vecchie = all.filter((r) => r.data < limite);
+  if (vecchie.length) {
+    const clienti = (await store.get('clienti', { type: 'json' })) || [];
+    const legate = new Set(clienti.map((c) => c.richiesta).filter(Boolean));
+    const via = vecchie.filter((r) => !legate.has(r.id));
+    for (const r of via) {
+      await store.delete('modulo/' + r.id);
+      const { blobs: al } = await store.list({ prefix: 'allegato/' + r.id + '/' });
+      await Promise.all(al.map((b) => store.delete(b.key)));
+      delete stati[r.id];
+    }
+    if (via.length) {
+      await store.setJSON('richieste', stati);
+      const tolte = new Set(via.map((r) => r.id));
+      all = all.filter((r) => !tolte.has(r.id));
+    }
+  }
   return all.sort((x, y) => (x.data < y.data ? 1 : -1)).map((s) => {
     const d = { ...(s.campi || {}) };
     const prov = { pagina: d.pagina_invio || '', ingresso: d.pagina_ingresso || '', fonte: d.fonte || '', campagna: d.campagna || '' };
