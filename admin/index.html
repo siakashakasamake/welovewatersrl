@@ -477,6 +477,7 @@ function reqRow(r){var ini=(r.nome||r.email||'?').trim().split(/\s+/).map(functi
   return '<button class="req'+(r.stato==='nuova'?' new':'')+'" data-id="'+esc(r.id)+'"><span class="av">'+esc(ini)+'</span><span class="t"><b>'+esc(r.nome||r.email||'Senza nome')+'</b><span>'+esc(sub)+'</span></span><span class="r">'+esc(ago(r.data))+stBadge(r.stato)+'</span></button>'}
 var LABELS={nome:'Nome',cognome:'Cognome',email:'Email',telefono:'Telefono',tel:'Telefono',ambito:'Ambito',soluzione:'Soluzione',tema:'Argomento',comune:'Comune',indirizzo:'Indirizzo',impianto:'Impianto',messaggio:'Messaggio',azienda:'Azienda',privacy:'Privacy',allegato:'Allegato',foto:'Foto',contatto:'Preferenza di contatto',urgenza:'Urgenza'};
 function fieldVal(v){
+  if(Array.isArray(v))return v.map(fieldVal).join('<br>');
   if(v&&typeof v==='object'&&v.url)return '<a href="'+esc(v.url)+'" target="_blank" rel="noopener">'+esc(v.filename||'Apri allegato')+'</a>';
   if(typeof v==='string'&&/^https:\/\/[^\s]+$/.test(v))return '<a href="'+esc(v)+'" target="_blank" rel="noopener">Apri allegato</a>';
   if(v==='on'||v===true)return 'Sì';
@@ -515,7 +516,7 @@ function vRichieste(){
       (fk.length?'<div class="fonti">Da dove arrivano: '+fk.map(function(k){return '<span><b>'+esc(k)+'</b> '+fo[k]+'</span>'}).join(' · ')+'</div>':'')+'<div class="list" id="rlist"></div>';
     $('#rCsv').onclick=function(){var keys=[];RICH.forEach(function(r){Object.keys(r.campi).forEach(function(k){if(keys.indexOf(k)<0)keys.push(k)})});
       var rows=[['Data','Modulo','Stato','Nota interna','Arrivato da','Prima pagina','Pagina del modulo'].concat(keys.map(function(k){return LABELS[k]||k}))];
-      RICH.forEach(function(r){var p=r.provenienza||{};rows.push([fmtDate(r.data,true),r.modulo,r.stato,r.nota,p.fonte,p.ingresso,p.pagina].concat(keys.map(function(k){var x=r.campi[k];return x&&x.url?x.url:Array.isArray(x)?x.join(', '):x})))});csv('richieste-love-water',rows)};
+      RICH.forEach(function(r){var p=r.provenienza||{};rows.push([fmtDate(r.data,true),r.modulo,r.stato,r.nota,p.fonte,p.ingresso,p.pagina].concat(keys.map(function(k){var x=r.campi[k];return x&&x.url?x.filename||x.url:Array.isArray(x)?x.map(function(y){return y&&y.filename?y.filename:y}).join(', '):x})))});csv('richieste-love-water',rows)};
     $('#rq').oninput=function(){rf.q=this.value;renderRich()};renderRich()}).catch(errView);
 }
 function renderRich(){

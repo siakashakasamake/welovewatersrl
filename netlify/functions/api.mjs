@@ -210,6 +210,15 @@ export default async (req, context) => {
 
     // --- richieste ---
     if (route === 'richieste' && m === 'GET') return json(await richieste());
+    if (route === 'allegato' && m === 'GET') {
+      const k = url.searchParams.get('k') || '';
+      if (!/^[a-f0-9]{24}\/\d{1,2}$/.test(k)) return fail('Allegato non valido');
+      const f = await getStore('pannello').getWithMetadata('allegato/' + k, { type: 'arrayBuffer' });
+      if (!f) return fail('Allegato non trovato', 404);
+      const tipo = /^(image\/(jpeg|png|webp|gif|heic|heif)|application\/pdf)$/.test(f.metadata.tipo || '') ? f.metadata.tipo : 'application/octet-stream';
+      const nome = String(f.metadata.nome || 'allegato').replace(/[^\w.\- ]/g, '_');
+      return new Response(f.data, { headers: { 'Content-Type': tipo, 'Content-Disposition': `${tipo === 'application/octet-stream' ? 'attachment' : 'inline'}; filename="${nome}"`, 'X-Content-Type-Options': 'nosniff', 'Content-Security-Policy': "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; sandbox", 'Cache-Control': 'private, no-store' } });
+    }
     if (route === 'richieste' && m === 'POST') {
       const b = await req.json();
       if (!/^[a-f0-9]{24}$/.test(b.id || '')) return fail('Richiesta non valida');
@@ -224,6 +233,8 @@ export default async (req, context) => {
       if (!/^[a-f0-9]{24}$/.test(id)) return fail('Richiesta non valida');
       const store = getStore('pannello');
       await store.delete('modulo/' + id);
+      const { blobs } = await store.list({ prefix: 'allegato/' + id + '/' });
+      await Promise.all(blobs.map((b) => store.delete(b.key)));
       const stati = (await store.get('richieste', { type: 'json' })) || {};
       delete stati[id];
       await store.setJSON('richieste', stati);
