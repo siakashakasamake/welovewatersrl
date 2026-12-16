@@ -1,6 +1,6 @@
 # Pannello di gestione Love Water
 
-Indirizzo: **https://lovewater.netlify.app/admin/**. Lo usa una sola persona: il titolare.
+Indirizzo: **https://lovewaterpiacenza.netlify.app/admin/**. Lo usa una sola persona: il titolare.
 
 ## Cosa fa
 
