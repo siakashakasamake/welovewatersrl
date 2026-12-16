@@ -281,8 +281,8 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--brand);box-
 <div class="login" id="login" hidden>
   <form id="loginForm">
     <div class="logo"><svg><use href="#logo"/></svg>Love Water</div>
-    <div><h1 style="font-family:var(--display);font-size:24px">Pannello di gestione</h1><p>Accedi per gestire richieste, testi e prodotti del sito.</p></div>
-    <label class="f">Email<input type="email" name="email" autocomplete="username" required></label>
+    <div><h1 style="font-family:var(--display);font-size:24px">Pannello di gestione</h1><p>Inserisci la password per gestire richieste, testi e prodotti del sito.</p></div>
+    <input type="text" name="username" value="Love Water" autocomplete="username" hidden>
     <label class="f">Password<input type="password" name="password" autocomplete="current-password" required></label>
     <p id="loginErr" style="color:var(--bad)" hidden></p>
     <button class="btn" type="submit">Accedi</button>
@@ -393,7 +393,7 @@ var demo=(function(){
   function wait(v){return new Promise(function(r){setTimeout(function(){r(JSON.parse(JSON.stringify(v)))},350)})}
   return function(path,opt){
     var m=(opt&&opt.method)||'GET',b=opt&&opt.body?JSON.parse(opt.body):{},q=path.split('?')[1]||'',route=path.split('?')[0];
-    if(route==='me')return wait({email:'titolare@lovewater.it',config:{github:true,netlify:true,ga:true}});
+    if(route==='me')return wait({email:'Titolare',config:{github:true,netlify:true,ga:true}});
     if(route==='login')return wait({ok:true});
     if(route==='stato')return wait({deploy:{stato:'ready',pubblicato:h(.2)}});
     if(route==='pagine')return wait(P?Object.keys(P.PAGES).filter(function(f){return f!=='404.html'&&f.indexOf('admin')<0}):['index.html']);
@@ -1083,13 +1083,13 @@ function errView(e){$('#view').innerHTML='<div class="card empty">'+ico('info')+
 // avvio
 // ====================================================================
 var ME={};
-function showLogin(){$('#app').hidden=true;$('#login').hidden=false;setTimeout(function(){$('#loginForm').email.focus()},50)}
+function showLogin(){$('#app').hidden=true;$('#login').hidden=false;setTimeout(function(){$('#loginForm').password.focus()},50)}
 function start(me){ME=me;$('#login').hidden=true;$('#app').hidden=false;$('#who').textContent=me.email;$('#demoBar').hidden=!DEMO;
   checkDeploy(false);loadRich().catch(function(){});loadClienti().catch(function(){CLI=null});var h=(location.hash||'').slice(1);go(TITLES[h]?h:'home')}
 function logout(){api('logout',{method:'POST',body:'{}'}).catch(function(){}).then(function(){RICH=null;CLI=null;MODELLI=null;STATS={};showLogin()})}
 $('#logout').onclick=logout;
 $('#loginForm').onsubmit=function(e){e.preventDefault();var f=e.target,err=$('#loginErr'),b=$('button',f);err.hidden=true;b.disabled=true;
-  post('login',{email:f.email.value,password:f.password.value}).then(function(){return api('me')}).then(start).catch(function(x){err.textContent=x.message;err.hidden=false}).then(function(){b.disabled=false})};
+  post('login',{password:f.password.value}).then(function(){return api('me')}).then(start).catch(function(x){err.textContent=x.message;err.hidden=false}).then(function(){b.disabled=false})};
 api('me').then(start).catch(function(){showLogin()});
 })();
 </script>

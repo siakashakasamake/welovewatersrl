@@ -29,23 +29,23 @@ function session(req) {
 const cookie = (value, maxAge) => `${COOKIE}=${value}; Path=/api; HttpOnly; Secure; SameSite=Strict; Max-Age=${maxAge}`;
 
 async function login(req, context) {
-  const { email, password } = await req.json().catch(() => ({}));
-  if (!process.env.ADMIN_EMAIL || !process.env.ADMIN_PASSWORD || !secret()) return fail('Accesso non ancora configurato sul server.', 503);
+  const { password } = await req.json().catch(() => ({}));
+  if (!process.env.ADMIN_PASSWORD || !secret()) return fail('Accesso non ancora configurato sul server.', 503);
   const store = getStore('pannello');
   const ip = context.ip || 'x';
   const key = 'tentativi/' + crypto.createHash('sha256').update(ip).digest('hex').slice(0, 16);
   const t = (await store.get(key, { type: 'json' })) || { n: 0, fino: 0 };
   if (t.fino > Date.now()) return fail('Troppi tentativi. Riprova tra 15 minuti.', 429);
-  const ok = same(String(email || '').trim().toLowerCase(), process.env.ADMIN_EMAIL.trim().toLowerCase()) & same(password || '', process.env.ADMIN_PASSWORD);
+  const ok = same(password || '', process.env.ADMIN_PASSWORD);
   if (!ok) {
     t.n += 1;
     if (t.n >= 5) { t.n = 0; t.fino = Date.now() + 15 * 60000; }
     await store.setJSON(key, t);
-    return fail('Email o password non corretti.', 401);
+    return fail('Password non corretta.', 401);
   }
   await store.delete(key);
-  const payload = Buffer.from(JSON.stringify({ email: process.env.ADMIN_EMAIL, exp: Date.now() + DURATA })).toString('base64url');
-  return json({ ok: true, email: process.env.ADMIN_EMAIL }, 200, { 'Set-Cookie': cookie(`${payload}.${sign(payload)}`, DURATA / 1000) });
+  const payload = Buffer.from(JSON.stringify({ email: 'Titolare', exp: Date.now() + DURATA })).toString('base64url');
+  return json({ ok: true }, 200, { 'Set-Cookie': cookie(`${payload}.${sign(payload)}`, DURATA / 1000) });
 }
 
 // ---------- utilità ----------

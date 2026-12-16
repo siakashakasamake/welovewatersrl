@@ -32,7 +32,6 @@ Il pannello si può installare sul telefono come un'app: su iPhone da Safari →
 
 | Variabile | Valore |
 |---|---|
-| `ADMIN_EMAIL` | email del titolare (serve per entrare) |
 | `ADMIN_PASSWORD` | password del pannello (almeno 12 caratteri) |
 | `SESSION_SECRET` | testo casuale lungo, es. generato con `openssl rand -hex 32` |
 | `GITHUB_TOKEN` | token *fine-grained* GitHub, solo per questo repository, permesso *Contents: Read and write* |
